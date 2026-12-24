@@ -68,8 +68,9 @@ During install, right after the Google check — before searching — set up the
 查完 Google 登录、开始搜之前，先给用户**建一个羊毛看板**。之后找到的、领到的都放上去，每跑一轮刷新一次。
 
 What it shows / 看板内容：
-- **Stat tiles / 统计**：Active 进行中 · New today 今日新增 · Ending within 48h 48 小时内截止 · Waiting for you 待你处理 · Unverified 待核实 · Claimed 已领 · Confirmed value $ 已确认价值
-- **Tabs / 分栏**：🙋 Waiting for you 待你处理 (default when not empty / 有内容时默认打开) · A New today 今日新发现 · B Top value 高价值 · C AI · D Crypto · E Banks & cards 银行与卡 · F VPS & cloud VPS 与云 · G Ending soon 即将截止 · H Archive 已结束 · ⚠️ Risk 风险 · All 全部
+- **Look / 样式**：each deal is a coupon — value and cost type on a category-coloured stub, countdown at top right, one action button; "waiting for you" and the money totals lead the page. Never link to a `risk` item's page. / 每条做成一张优惠券：票根按类别上色，写价值和成本类型；右上角倒计时；一个操作按钮；「待你处理」和金额放最上面。风险条目不放可点击的链接。
+- **Stats / 统计**：Active 进行中 · New today 今日新增 · Ending within 48h 48 小时内截止 · Waiting for you 待你处理 · Unverified 待核实 · Claimed 已领 · Still up for grabs $ 可领价值 · Claimed so far $ 已领到
+- **Tabs / 分栏**：🙋 Waiting for you 待你处理 (default when not empty / 有内容时默认打开) · New today 今日新发现 · Top value 高价值 · AI · Crypto · Banks & cards 银行与卡 · VPS & cloud VPS 与云 · Ending soon 即将截止 · Archive 已结束 · ⚠️ Risk 风险 · All 全部
 - **Search / 搜索** over title, offer, sources / 按名称、内容、来源搜
 - **Card per deal / 每条一张卡片**：category, cost type, unverified / claimed / waiting-reason tags; value; title linking to the official page; offer; deadline, regions, sources, last verified; conditions; risks; for waiting items, where it stopped and the page to resume / 分类、成本类型、待核实/已领/待处理原因标签；价值；标题链到官方页；内容；截止、地区、来源数、核对时间；条件；风险；待处理的写停在哪一步和继续页面
 

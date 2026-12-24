@@ -3,90 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Deal Hunter</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap">
+<!-- Only needed where no Chinese font is installed; never blocks the page / 只给没装中文字体的机器用，不阻塞页面 -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap">
 <style>
-:root { --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --text:#15181c; --muted:#68707a; --brand:#0e9f6e; --on-brand:#fff;
-        --warn:#b45309; --warn-soft:#fef3c7; --risk:#b91c1c; --risk-soft:#fee2e2; --ok:#047857; --ok-soft:#d1fae5; --chip:#eef1f4; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#0d1012; --card:#15191c; --line:#252b30; --text:#e6e9ec; --muted:#8b949e; --brand:#2fd08f; --on-brand:#06140e;
-          --warn:#fbbf24; --warn-soft:#3a2a07; --risk:#f87171; --risk-soft:#3b1212; --ok:#34d399; --ok-soft:#06281c; --chip:#1e2428; }
+:root {
+  --bg:#e9edf2; --card:#fff; --line:#d5dbe4; --text:#172033; --muted:#5a6579; --ink:#172033; --on-ink:#fff;
+  --hot:#b8400a; --hot-soft:#ffe9dc; --risk:#b3202c; --risk-soft:#fde5e7; --ok:#0a6b4b; --ok-soft:#d9f3e7; --chip:#edf0f5;
+  --ai:#4a3fc4; --ai-soft:#e8e6fc; --crypto:#8a5a00; --crypto-soft:#fdefc8; --bank:#0b5f8c; --bank-soft:#dbeefa;
+  --vps:#0a6b63; --vps-soft:#d6f1ee; --software:#9a2c6e; --software-soft:#fbe3f1; --other:#4c5669; --other-soft:#e6eaf0;
 }
-* { box-sizing: border-box; }
-button, input { font: inherit; }
-body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif; }
-.wrap { max-width:1100px; margin:0 auto; padding:16px; }
-header { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:14px; }
-h1 { font-size:20px; margin:0; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#0f141d; --card:#1a212d; --line:#303a4a; --text:#e8ecf3; --muted:#9aa6b9; --ink:#e8ecf3; --on-ink:#121823;
+    --hot:#ff9d66; --hot-soft:#45260f; --risk:#ff8c94; --risk-soft:#471a20; --ok:#5fd6a8; --ok-soft:#113a2c; --chip:#28313f;
+    --ai:#b3abff; --ai-soft:#2c2958; --crypto:#f2c14e; --crypto-soft:#40310c; --bank:#7cc8f2; --bank-soft:#12374c;
+    --vps:#63d3c8; --vps-soft:#0f3b38; --software:#f39bcb; --software-soft:#481a37; --other:#b4bfd0; --other-soft:#2b3444;
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif; }
+button, input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:2px solid var(--ai); outline-offset:2px; }
+.wrap { max-width:1120px; margin:0 auto; padding:24px 20px 56px; }
+header { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+h1 { font-size:22px; font-weight:800; line-height:1.25; margin:0; }
 .sub { color:var(--muted); font-size:13px; }
-.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:14px; }
-.stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
-.stat b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
-.stat span { color:var(--muted); font-size:12px; }
-.stat.hot b { color:var(--warn); }
-.tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.tab { border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:999px; padding:4px 12px; font-size:13px; cursor:pointer; }
-.tab[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:var(--on-brand); font-weight:600; }
-.tab i { font-style:normal; opacity:.7; margin-left:4px; }
-.lang { margin-left:auto; }
-.bar { display:flex; gap:8px; margin-bottom:12px; }
-.bar input { flex:1; min-width:0; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:9px; padding:8px 10px; font-size:14px; }
-.hint { color:var(--muted); font-size:13px; margin:0 0 10px; }
-.list { display:grid; gap:10px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; gap:6px; }
-.card.pending { border-color:var(--warn); }
-.card.risk { border-color:var(--risk); }
-.card.billing { border-color:var(--warn); }
-.tags { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-.tag { background:var(--chip); border-radius:6px; padding:0 7px; font-size:12px; line-height:1.8; }
-.tag.warn { background:var(--warn-soft); color:var(--warn); }
-.tag.risk { background:var(--risk-soft); color:var(--risk); }
-.tag.ok { background:var(--ok-soft); color:var(--ok); }
-.val { margin-left:auto; font-weight:700; color:var(--brand); }
-.title { font-size:15px; font-weight:650; margin:0; overflow-wrap:anywhere; }
-.title a { color:inherit; text-decoration:none; }
-.title a:hover { text-decoration:underline; }
+.lang { border:1px solid var(--line); background:var(--card); border-radius:8px; padding:7px 12px; }
+
+/* summary / 总览 */
+.sum { display:grid; grid-template-columns:1.25fr 1fr 1fr; background:var(--card); border-radius:14px; overflow:hidden; }
+.sum > div { padding:18px 20px; }
+.sum > div + div { border-left:1px solid var(--line); }
+.sum .todo { background:var(--ink); color:var(--on-ink); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.sum .todo.none { background:none; color:var(--muted); }
+.todo b { font-size:20px; font-weight:800; line-height:1.3; }
+.todo.none b { font-size:15px; font-weight:600; }
+.todo button { flex:none; border:0; border-radius:8px; padding:8px 14px; background:var(--on-ink); color:var(--ink); font-weight:600; }
+.money span, .money small { display:block; color:var(--muted); font-size:13px; }
+.money b { display:block; font-size:28px; font-weight:800; line-height:1.25; font-variant-numeric:tabular-nums; }
+.money.got b { color:var(--ok); }
+.counts { display:flex; flex-wrap:wrap; gap:4px 22px; margin:12px 4px 22px; color:var(--muted); font-size:13px; }
+.counts b { color:var(--text); font-variant-numeric:tabular-nums; margin-left:5px; }
+.counts .hot, .counts .hot b { color:var(--hot); }
+
+/* tabs + search / 分栏与搜索 */
+.bar { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.tabs { display:flex; gap:2px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; padding:3px; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { flex:none; border:0; background:none; border-radius:8px; padding:6px 11px; white-space:nowrap; }
+.tab:hover { background:var(--card); }
+.tab i { font-style:normal; font-size:12px; color:var(--muted); margin-left:5px; font-variant-numeric:tabular-nums; }
+.tab.zero { color:var(--muted); }
+.tab[aria-pressed="true"] { background:var(--ink); color:var(--on-ink); font-weight:600; }
+.tab[aria-pressed="true"] i { color:inherit; }
+#q { flex:none; width:280px; margin-left:auto; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:7px 12px; }
+#q::placeholder { color:var(--muted); opacity:1; }
+.hint { color:var(--muted); margin:0 0 14px; }
+.hint:empty { display:none; }
+
+/* coupon / 优惠券 */
+.list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.group { grid-column:1/-1; font-size:15px; font-weight:700; margin:8px 0 -4px; }
+.group:first-child { margin-top:0; }
+.cp { --c:var(--other); --s:var(--other-soft); display:grid; grid-template-columns:116px minmax(0,1fr); background:var(--card); border-radius:12px; min-height:148px; position:relative; }
+.cp.ai { --c:var(--ai); --s:var(--ai-soft); } .cp.crypto, .cp.ucard { --c:var(--crypto); --s:var(--crypto-soft); }
+.cp.bank { --c:var(--bank); --s:var(--bank-soft); } .cp.vps { --c:var(--vps); --s:var(--vps-soft); }
+.cp.software { --c:var(--software); --s:var(--software-soft); } .cp.risk { --c:var(--risk); --s:var(--risk-soft); }
+.stub { background:var(--s); color:var(--c); border-radius:12px 0 0 12px; border-right:2px dashed var(--card); padding:16px 10px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:3px; }
+.stub b { font-size:25px; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.stub b.txt { font-size:16px; line-height:1.35; }
+.stub b.long { font-size:18px; }
+.stub span { font-size:12.5px; }
+/* punched notches on the tear line / 撕口两端的半圆缺口 */
+.cp::before, .cp::after { content:""; position:absolute; left:107px; width:16px; height:8px; background:var(--bg); }
+.cp::before { top:0; border-radius:0 0 8px 8px; } .cp::after { bottom:0; border-radius:8px 8px 0 0; }
+.body { padding:14px 16px; display:flex; flex-direction:column; gap:7px; min-width:0; }
+.top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.title { font-size:16px; font-weight:700; line-height:1.4; margin:0; overflow-wrap:anywhere; }
+.left { flex:none; font-size:13px; line-height:1.7; color:var(--muted); font-variant-numeric:tabular-nums; }
+.left.hot { color:var(--hot); font-weight:700; }
 .offer { margin:0; overflow-wrap:anywhere; }
-.meta { color:var(--muted); font-size:12.5px; display:flex; flex-wrap:wrap; gap:4px 12px; }
+.tags { display:flex; flex-wrap:wrap; gap:5px; }
+.tag { background:var(--chip); border-radius:5px; padding:1px 7px; font-size:12px; }
+.tag.warn { background:var(--hot-soft); color:var(--hot); }
+.tag.ok { background:var(--ok-soft); color:var(--ok); }
 .note { font-size:13px; overflow-wrap:anywhere; }
-.note.warn { color:var(--warn); }
-.note.risk { color:var(--risk); }
-.note a { color:inherit; }
-.note.muted { color:var(--muted); }
-.empty { color:var(--muted); text-align:center; padding:30px 0; }
-@media (max-width:520px) { .stat b { font-size:19px; } .wrap { padding:12px; } }
+.note.hot { color:var(--hot); } .note.risk { color:var(--risk); } .note.ok { color:var(--ok); } .note.muted { color:var(--muted); }
+.foot { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:auto; padding-top:3px; }
+.btn { flex:none; text-decoration:none; border:1px solid var(--line); border-radius:8px; padding:5px 13px; font-size:13px; font-weight:600; color:var(--text); white-space:nowrap; }
+.btn:hover { border-color:var(--ink); }
+.btn.go { background:var(--ink); border-color:var(--ink); color:var(--on-ink); }
+details { min-width:0; font-size:13px; color:var(--muted); }
+summary { cursor:pointer; padding:5px 0; }
+details p { margin:3px 0; overflow-wrap:anywhere; }
+details a { color:inherit; }
+.cp.off .stub { background:var(--other-soft); color:var(--muted); }
+.cp.off .title { color:var(--muted); }
+.empty { grid-column:1/-1; color:var(--muted); text-align:center; padding:56px 0; margin:0; }
+
+@media (max-width:900px) { .list { grid-template-columns:minmax(0,1fr); } .tabs { margin:0 -16px; padding:3px 16px; } }
+@media (max-width:620px) {
+  .wrap { padding:16px 16px 40px; }
+  h1 { font-size:19px; } header { gap:12px; flex-wrap:wrap; } header .sub { display:block; } .lang { margin-left:auto; } #q { order:1; width:100%; }
+  .sum { grid-template-columns:1fr 1fr; } .sum .todo { grid-column:1/-1; }
+  .sum > div { padding:14px 16px; } .sum .todo + div { border-left:0; } .money b { font-size:24px; }
+  .cp { grid-template-columns:88px minmax(0,1fr); } .cp::before, .cp::after { left:79px; }
+  .stub { padding:14px 6px; } .stub b { font-size:20px; } .stub b.long { font-size:15px; } .stub b.txt { font-size:14px; }
+  .body { padding:12px 14px; }
+  #q { font-size:16px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1 id="h1"></h1><span class="sub" id="updated"></span><button class="tab lang" type="button" id="lang"></button></header>
-  <section class="stats" id="stats"></section>
-  <nav class="tabs" id="tabs"></nav>
-  <div class="bar"><input id="q" type="search" autocomplete="off"></div>
+  <header><div><h1 id="h1"></h1><span class="sub" id="updated"></span></div><input id="q" type="search" autocomplete="off"><button class="lang" type="button" id="lang"></button></header>
+  <section class="sum" id="sum"></section>
+  <div class="counts" id="counts"></div>
+  <div class="bar"><nav class="tabs" id="tabs"></nav></div>
   <p class="hint" id="hint"></p>
   <main class="list" id="list"></main>
 </div>
 <script>
 const DATA = /*DATA*/{};
 const T = {
-  zh: { h1:"羊毛猎手 · 看板", updated:"更新于 {t}", search:"搜索名称、内容、来源…", empty:"这里暂时没有内容",
-        s_active:"进行中", s_new:"今日新增", s_exp:"48 小时内截止", s_pending:"待你处理", s_unv:"待核实", s_claimed:"已领", s_value:"已确认价值 $", s_got:"已领价值 $",
-        t_pending:"待你处理", t_A:"A · 今日新发现", t_B:"B · 高价值", t_C:"C · AI", t_D:"D · Crypto", t_E:"E · 银行与卡", t_F:"F · VPS 与云",
-        t_G:"G · 即将截止", t_H:"H · 已结束", t_risk:"⚠️ 风险", t_all:"全部",
+  zh: { h1:"羊毛猎手 · 看板", updated:"更新于 {t}", search:"搜索名称、内容、来源…", empty:"这一栏暂时没有羊毛", noHit:"没有搜到「{q}」，换个词试试",
+        s_active:"进行中", s_new:"今日新增", s_exp:"48 小时内截止", s_pending:"待你处理", s_unv:"待核实", s_claimed:"已领", s_value:"可领价值", s_got:"已领到",
+        t_pending:"待你处理", t_A:"今日新发现", t_B:"高价值", t_C:"AI", t_D:"Crypto", t_E:"银行与卡", t_F:"VPS 与云",
+        t_G:"即将截止", t_H:"已结束", t_risk:"风险", t_all:"全部",
         pendingHint:"按原因分组。要登录的可以一次接管浏览器全部登好，然后跟 AI 说「继续领」。",
         unverified:"待核实", claimed:"已领", ended:"已结束", deadline:"截止", noDeadline:"未写明截止", regions:"地区", sources:"来源 {n} 个",
         verified:"核对于 {t}", stoppedAt:"停在", resume:"继续页面", conditions:"条件", valueNa:"价值未写明",
-        failed:"没领成", billing:"快到期/将扣费", result:"领取结果", expires:"到期/扣费 {t}" },
-  en: { h1:"Deal Hunter · Board", updated:"Updated {t}", search:"Search name, offer, source…", empty:"Nothing here yet",
-        s_active:"Active", s_new:"New today", s_exp:"Ending within 48h", s_pending:"Waiting for you", s_unv:"Unverified", s_claimed:"Claimed", s_value:"Confirmed value $", s_got:"Claimed value $",
-        t_pending:"Waiting for you", t_A:"A · New today", t_B:"B · Top value", t_C:"C · AI", t_D:"D · Crypto", t_E:"E · Banks & cards", t_F:"F · VPS & cloud",
-        t_G:"G · Ending soon", t_H:"H · Archive", t_risk:"⚠️ Risk", t_all:"All",
+        failed:"没领成", billing:"快到期/将扣费", result:"领取结果", expires:"到期/扣费 {t}",
+        open:"去看看", go:"去处理", more:"条件与来源", steps:"步骤", d:"剩 {n} 天", h:"剩 {n} 小时", m:"剩 {n} 分钟", over:"已截止",
+        todo:"{n} 条等你处理", todoNone:"没有要你处理的", todoShow:"查看清单", valuedAt:"{n} 条写明了金额", gotN:"共 {n} 条" },
+  en: { h1:"Deal Hunter · Board", updated:"Updated {t}", search:"Search name, offer, source…", empty:"No deals here yet", noHit:"Nothing matches “{q}”. Try another word.",
+        s_active:"Active", s_new:"New today", s_exp:"Ending within 48h", s_pending:"Waiting for you", s_unv:"Unverified", s_claimed:"Claimed", s_value:"Still up for grabs", s_got:"Claimed so far",
+        t_pending:"Waiting for you", t_A:"New today", t_B:"Top value", t_C:"AI", t_D:"Crypto", t_E:"Banks & cards", t_F:"VPS & cloud",
+        t_G:"Ending soon", t_H:"Archive", t_risk:"Risk", t_all:"All",
         pendingHint:"Grouped by reason. Take over the browser once to sign in to all of these, then tell the AI \"continue claiming\".",
         unverified:"unverified", claimed:"claimed", ended:"ended", deadline:"ends", noDeadline:"no deadline stated", regions:"regions", sources:"{n} source(s)",
         verified:"verified {t}", stoppedAt:"stopped at", resume:"resume page", conditions:"Conditions", valueNa:"value not stated",
-        failed:"not claimed", billing:"ends / bills soon", result:"Result", expires:"ends / bills {t}" },
+        failed:"not claimed", billing:"ends / bills soon", result:"Result", expires:"ends / bills {t}",
+        open:"Open offer", go:"Continue", more:"Conditions & sources", steps:"Steps", d:"{n}d left", h:"{n}h left", m:"{n}m left", over:"ended",
+        todo:"{n} waiting for you", todoNone:"Nothing needs you", todoShow:"Show list", valuedAt:"{n} with a stated amount", gotN:"{n} claimed" },
 };
 let lang = DATA.lang === "en" ? "en" : "zh";
 let L = (DATA.labels || {})[lang] || {};
@@ -101,7 +163,10 @@ const now = Date.parse(DATA.generated) || Date.now();
 const live = items.filter((d) => d.status !== "archived");
 const deals = live.filter((d) => d.category !== "risk");
 const isNew = (d) => Date.parse(d.found_at) >= now - 86400e3;
-const byKey = (d) => [d.status === "expiring" ? 0 : 1, -(d.value_usd || 0), d.deadline ? Date.parse(d.deadline) : 9e15];
+const done = (d) => ["archived", "claimed", "failed"].includes(d.status);
+// Items waiting for the user can be ending too / 等你处理的也可能快截止
+const isEnding = (d) => d.category !== "risk" && !done(d) && !!d.deadline && Date.parse(d.deadline) < now + 48 * 3600e3;
+const byKey = (d) => [done(d) && !d.billing_soon ? 1 : 0, isEnding(d) || d.billing_soon ? 0 : 1, -(d.value_usd || 0), d.deadline ? Date.parse(d.deadline) : 9e15];
 const sortDefault = (a, b) => { const x = byKey(a), y = byKey(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
 
 const TABS = [
@@ -112,69 +177,113 @@ const TABS = [
   ["D", (d) => d.category === "crypto" && d.status !== "archived"],
   ["E", (d) => (d.category === "bank" || d.category === "ucard") && d.status !== "archived"],
   ["F", (d) => d.category === "vps" && d.status !== "archived"],
-  ["G", (d) => d.status === "expiring"],
+  ["G", isEnding],
   ["H", (d) => d.status === "archived"],
   ["risk", (d) => d.category === "risk" && d.status !== "archived"],
   ["all", (d) => d.status !== "archived"],
 ];
-let tab = live.some((d) => d.status === "pending") ? "pending" : "A";
+let tab = live.some((d) => d.status === "pending") ? "pending" : live.some((d) => d.category !== "risk" && isNew(d)) ? "A" : "all";
+
+const usd = (n) => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: n < 100 ? 2 : 0 });
+const sum = (rows) => rows.reduce((s, d) => s + (d.value_usd || 0), 0);
+
+// Countdown runs on the viewer's clock, so an old board doesn't show a wrong time left / 倒计时按打开时的时间算
+function timeLeft(iso) {
+  const ms = Date.parse(iso) - Date.now();
+  if (isNaN(ms)) return null;
+  if (ms <= 0) return { text: t("over"), hot: false };
+  const h = ms / 3600e3;
+  return { text: h >= 48 ? t("d", { n: Math.floor(h / 24) }) : h >= 1 ? t("h", { n: Math.floor(h) }) : t("m", { n: Math.max(1, Math.floor(h * 60)) }), hot: h < 48 };
+}
 
 function renderStats() {
-  const value = deals.filter((d) => d.verified && d.value_usd && d.status !== "failed").reduce((s, d) => s + d.value_usd, 0);
-  const tiles = [
-    ["s_active", deals.filter((d) => d.status !== "failed" && d.status !== "claimed").length], ["s_new", deals.filter(isNew).length], ["s_exp", deals.filter((d) => d.status === "expiring").length, true],
-    ["s_pending", deals.filter((d) => d.status === "pending").length, true], ["s_unv", deals.filter((d) => !d.verified).length],
-    ["s_claimed", deals.filter((d) => d.claimed).length], ["s_value", Math.round(value).toLocaleString()],
-    ["s_got", Math.round(deals.filter((d) => d.claimed && d.value_usd).reduce((s, d) => s + d.value_usd, 0)).toLocaleString()],
+  const pending = deals.filter((d) => d.status === "pending").length;
+  const open = deals.filter((d) => d.verified && d.value_usd && !["failed", "claimed"].includes(d.status));
+  const got = deals.filter((d) => d.claimed);
+  $("#sum").innerHTML = `
+    <div class="todo${pending ? "" : " none"}"><b>${esc(pending ? t("todo", { n: pending }) : t("todoNone"))}</b>${pending ? `<button type="button" data-go="pending">${esc(t("todoShow"))}</button>` : ""}</div>
+    <div class="money"><span>${esc(t("s_value"))}</span><b>${esc(usd(Math.round(sum(open))))}</b><small>${esc(t("valuedAt", { n: open.length }))}</small></div>
+    <div class="money got"><span>${esc(t("s_got"))}</span><b>${esc(usd(Math.round(sum(got))))}</b><small>${esc(t("gotN", { n: got.length }))}</small></div>`;
+  const counts = [
+    ["s_active", deals.filter((d) => d.status !== "failed" && d.status !== "claimed").length], ["s_new", deals.filter(isNew).length],
+    ["s_exp", deals.filter(isEnding).length, true], ["s_unv", deals.filter((d) => !d.verified).length],
   ];
-  $("#stats").innerHTML = tiles.map(([k, n, hot]) => `<div class="stat${hot && n ? " hot" : ""}"><b>${esc(n)}</b><span>${esc(t(k))}</span></div>`).join("");
+  $("#counts").innerHTML = counts.map(([k, n, hot]) => `<span${hot && n ? ' class="hot"' : ""}>${esc(t(k))}<b>${n}</b></span>`).join("");
 }
 
 function renderTabs() {
-  $("#tabs").innerHTML = TABS.map(([k, f]) => `<button class="tab" type="button" data-k="${k}" aria-pressed="${k === tab}">${esc(t("t_" + k))}<i>${items.filter(f).length}</i></button>`).join("");
+  $("#tabs").innerHTML = TABS.map(([k, f]) => { const n = items.filter(f).length;
+    return `<button class="tab${n ? "" : " zero"}" type="button" data-k="${k}" aria-pressed="${k === tab}">${esc(t("t_" + k))}<i>${n}</i></button>`; }).join("");
 }
 
 function card(d) {
-  const tags = [`<span class="tag">${esc(L[d.category] || d.category)}</span>`];
-  if (d.category !== "risk") tags.push(`<span class="tag">${esc(L[d.cost_type] || d.cost_type)}</span>`);
-  if (!d.verified) tags.push(`<span class="tag warn">${esc(t("unverified"))}</span>`);
-  if (d.status === "pending") tags.push(`<span class="tag warn">${esc(L["h_" + d.hold.reason] || d.hold.reason)}</span>`);
+  const risk = d.category === "risk", off = d.status === "archived" || d.status === "failed";
+  const cost = L[d.cost_type] || d.cost_type, cat = L[d.category] || d.category;
+  const val = d.value_usd ? usd(d.value_usd) : "";
+  const stub = risk ? `<b class="txt">⚠️ ${esc(cat)}</b>`
+    : val ? `<b class="${val.length > 6 ? "long" : ""}">${esc(val)}</b><span>${esc(cost)}</span>` : `<b class="txt">${esc(cost)}</b>`;
+  const left = d.status === "archived" ? { text: t("ended") } : d.deadline && !risk ? timeLeft(d.deadline) : null;
+
+  const tags = risk ? [] : [`<span class="tag">${esc(cat)}</span>`];
+  if (d.regions && d.regions.length) tags.push(`<span class="tag">${esc(d.regions.join("/"))}</span>`);
   for (const n of d.needs || []) tags.push(`<span class="tag">${esc(L["n_" + n] || n)}</span>`);
+  if (!d.verified) tags.push(`<span class="tag warn">${esc(t("unverified"))}</span>`);
   if (d.claimed) tags.push(`<span class="tag ok">${esc(t("claimed"))}</span>`);
   if (d.claim_failed) tags.push(`<span class="tag">${esc(t("failed"))}</span>`);
-  if (d.billing_soon) tags.push(`<span class="tag warn">⏰ ${esc(t("billing"))}</span>`);
-  if (d.status === "archived") tags.push(`<span class="tag">${esc(t("ended"))}</span>`);
-  const val = d.value_usd ? `$${d.value_usd.toLocaleString()}` : (d.value_note || "");
-  const meta = [];
-  if (d.category !== "risk") meta.push(d.deadline ? `${t("deadline")} ${fmt(d.deadline)}` : t("noDeadline"));
-  if (d.regions && d.regions.length) meta.push(`${t("regions")} ${d.regions.join("/")}`);
-  meta.push(t("sources", { n: (d.sources || []).length }));
-  if (d.last_verified) meta.push(t("verified", { t: fmt(d.last_verified) }));
-  if (d.claimed && d.claim_expires) meta.push(t("expires", { t: fmt(d.claim_expires) }));
+  if (d.billing_soon) tags.push(`<span class="tag warn">${esc(t("billing"))}</span>`);
+
   const notes = [];
-  if (d.conditions) notes.push(`<div class="note">${esc(t("conditions"))}: ${esc(d.conditions)}</div>`);
-  if (d.risks && d.risks.length) notes.push(`<div class="note risk">⚠️ ${esc(d.risks.join("; "))}</div>`);
+  if (!d.value_usd && d.value_note) notes.push(`<div class="note">${esc(d.value_note)}</div>`);
+  if (d.status === "pending" && d.hold.note) notes.push(`<div class="note hot">${esc(t("stoppedAt"))}: ${esc(d.hold.note)}</div>`);
   const last = (d.claim_log || []).filter((x) => !String(x.result || "").startsWith("hold:")).slice(-1)[0];
-  if ((d.claimed || d.claim_failed) && last) notes.push(`<div class="note${d.claimed ? "" : " muted"}">${esc(t("result"))}: ${esc(last.result)}</div>`);
-  if (d.status === "pending") notes.push(`<div class="note warn">${d.hold.note ? esc(t("stoppedAt")) + ": " + esc(d.hold.note) + " · " : ""}<a href="${esc(safeUrl(d.hold.url))}" target="_blank" rel="noopener">${esc(t("resume"))}</a></div>`);
-  return `<article class="card${d.status === "pending" ? " pending" : ""}${d.billing_soon ? " billing" : ""}${d.category === "risk" ? " risk" : ""}">
-    <div class="tags">${tags.join("")}<span class="val">${esc(val)}</span></div>
-    <h2 class="title"><a href="${esc(safeUrl(d.official_url))}" target="_blank" rel="noopener">${esc(d.title)}</a></h2>
-    ${d.offer ? `<p class="offer">${esc(d.offer)}</p>` : ""}
-    <div class="meta">${meta.map((m) => `<span>${esc(m)}</span>`).join("")}</div>
-    ${notes.join("")}
+  if ((d.claimed || d.claim_failed) && last) notes.push(`<div class="note ${d.claimed ? "ok" : "muted"}">${esc(t("result"))}: ${esc(last.result)}</div>`);
+  if (d.claimed && d.claim_expires) notes.push(`<div class="note${d.billing_soon ? " hot" : " muted"}">${esc(t("expires", { t: fmt(d.claim_expires) }))}</div>`);
+  if (d.risks && d.risks.length) notes.push(`<div class="note risk">${risk ? "" : "⚠️ "}${esc(d.risks.join("; "))}</div>`);
+
+  const more = [];
+  if (d.conditions) more.push(`<p>${esc(t("conditions"))}: ${esc(d.conditions)}</p>`);
+  if (d.steps && d.steps.length) more.push(`<p>${esc(t("steps"))}: ${esc(d.steps.join(" → "))}</p>`);
+  if (risk) more.push(`<p>${esc(d.official_url)}</p>`);  // plain text on purpose: never link to a risky page / 故意不做成链接
+  else more.push(`<p>${esc(d.deadline ? `${t("deadline")} ${fmt(d.deadline)}` : t("noDeadline"))}</p>`);
+  if (d.last_verified) more.push(`<p>${esc(t("verified", { t: fmt(d.last_verified) }))}</p>`);
+  const src = (d.sources || []).map((u) => /^https?:/i.test(u) ? `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/i, "").split("/")[0])}</a>` : esc(u));
+  if (src.length) more.push(`<p>${esc(t("sources", { n: src.length }))}: ${src.join(", ")}</p>`);
+
+  const go = d.status === "pending";
+  return `<article class="cp ${esc(d.category)}${off ? " off" : ""}">
+    <div class="stub">${stub}</div>
+    <div class="body">
+      <div class="top"><h2 class="title">${esc(d.title)}</h2>${left ? `<span class="left${left.hot ? " hot" : ""}">${esc(left.text)}</span>` : ""}</div>
+      ${d.offer ? `<p class="offer">${esc(d.offer)}</p>` : ""}
+      ${tags.length ? `<div class="tags">${tags.join("")}</div>` : ""}
+      ${notes.join("")}
+      <div class="foot"><details><summary>${esc(t("more"))}</summary>${more.join("")}</details>
+        ${risk ? "" : `<a class="btn${go ? " go" : ""}" href="${esc(safeUrl(go ? d.hold.url : d.official_url))}" target="_blank" rel="noopener">${esc(t(go ? "go" : "open"))}</a>`}</div>
+    </div>
   </article>`;
 }
 
 function renderList() {
   const f = TABS.find(([k]) => k === tab)[1];
-  const q = $("#q").value.trim().toLowerCase();
+  const raw = $("#q").value.trim(), q = raw.toLowerCase();
   let rows = items.filter(f).filter((d) => !q || [d.title, d.offer, d.vendor, d.conditions, ...(d.sources || [])].join(" ").toLowerCase().includes(q));
-  rows = tab === "B" ? rows.sort((a, b) => (b.value_usd || 0) - (a.value_usd || 0))
+  rows = tab === "B" ? rows.sort((a, b) => done(a) - done(b) || (b.value_usd || 0) - (a.value_usd || 0))
        : tab === "pending" ? rows.sort((a, b) => a.hold.reason.localeCompare(b.hold.reason) || sortDefault(a, b))
        : rows.sort(sortDefault);
   $("#hint").textContent = tab === "pending" && rows.length ? t("pendingHint") : "";
-  $("#list").innerHTML = rows.length ? rows.map(card).join("") : `<p class="empty">${esc(t("empty"))}</p>`;
+  let prev = null;
+  $("#list").innerHTML = rows.length ? rows.map((d) => {
+    const r = tab === "pending" ? d.hold.reason : null;
+    const h = r && r !== prev ? `<h3 class="group">${esc(L["h_" + r] || r)}</h3>` : "";
+    prev = r;
+    return h + card(d);
+  }).join("") : `<p class="empty">${esc(q ? t("noHit", { q: raw }) : t("empty"))}</p>`;
+}
+
+function setTab(k) {
+  tab = k; renderTabs(); renderList();
+  const b = $(`.tab[data-k="${k}"]`), n = $("#tabs");
+  n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth - b.offsetWidth) / 2;
 }
 
 function renderAll() {
@@ -184,11 +293,13 @@ function renderAll() {
   $("#h1").textContent = t("h1");
   $("#updated").textContent = t("updated", { t: fmt(DATA.generated) });
   $("#q").placeholder = t("search");
+  $("#q").setAttribute("aria-label", t("search"));
   $("#lang").textContent = lang === "en" ? "中文" : "EN";
-  renderStats(); renderTabs(); renderList();
+  renderStats(); setTab(tab);
 }
 $("#lang").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; renderAll(); });
-$("#tabs").addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) { tab = b.dataset.k; renderTabs(); renderList(); } });
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest(".tab"); if (b) setTab(b.dataset.k); });
+$("#sum").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) setTab(b.dataset.go); });
 $("#q").addEventListener("input", renderList);
 renderAll();
 </script>

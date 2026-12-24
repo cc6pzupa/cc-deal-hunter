@@ -66,8 +66,9 @@ skills/deal-hunter/
   references/sources.md     各类别去哪找、怎么搜
   references/claiming.md    各平台浏览器怎么登录、领取流程、待你处理
   scripts/dashboard.html    看板模板（ledger.py dashboard 生成单文件 HTML 看板）
-  scripts/ledger.py         本地账本：去重、过期归档、领取记录、待你处理清单、A–H 日报（--lang zh|en，只用 Python 标准库）
-  scripts/feeds.py          读任意 RSS / Atom 源
+  scripts/ledger.py         本地账本：去重、过期归档、领取记录、待你处理清单、试用扣费提醒、提醒去重（alerts）、A–H 日报（--lang zh|en，只用 Python 标准库）
+  scripts/feeds.py          读任意 RSS / Atom 源（--grep 关键词过滤）
+tests/                      脚本的冒烟测试：python3 -m unittest discover tests
 .claude-plugin/             Claude Code 插件市场配置
 ```
 
@@ -131,7 +132,7 @@ Local agents claim through your own browser (Claude in Chrome and similar extens
 
 ### What's inside
 
-`PROMPT.md` has the paste-in prompt in Chinese and English. `skills/deal-hunter/` holds `SKILL.md` (bilingual workflow), `references/sources.md` (where to look), `references/claiming.md` (sign-in per platform, claim flow, waiting list), `scripts/dashboard.html` (board template for `ledger.py dashboard`), `scripts/ledger.py` (local ledger, de-dupe, auto-archive, claim log, waiting-for-you list, A–H digest with `--lang zh|en`; Python stdlib only) and `scripts/feeds.py` (RSS/Atom reader).
+`PROMPT.md` has the paste-in prompt in Chinese and English. `skills/deal-hunter/` holds `SKILL.md` (bilingual workflow), `references/sources.md` (where to look), `references/claiming.md` (sign-in per platform, claim flow, waiting list), `scripts/dashboard.html` (board template for `ledger.py dashboard`), `scripts/ledger.py` (local ledger, de-dupe, auto-archive, claim log, waiting-for-you list, trial-billing reminders, once-only alerts (`alerts`), A–H digest with `--lang zh|en`; Python stdlib only) and `scripts/feeds.py` (RSS/Atom reader). `tests/` has stdlib smoke tests: `python3 -m unittest discover tests`.
 
 ### Data sources
 

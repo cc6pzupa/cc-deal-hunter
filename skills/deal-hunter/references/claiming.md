@@ -47,8 +47,8 @@ Don't claim. Give the user the steps and official link for each item. / 不自�
    - the site blocks automation or keeps challenging the cloud browser / 网站拦截自动操作，或者反复要求验证
 
    Park it / 放进待处理：`ledger.py hold <id> --reason login|card|payment|kyc|code|captcha|wallet|terms|blocked|other --note "where it stopped / 停在哪一步" --url <page to resume / 从哪个页面继续>`. Without the script, add it to a "Waiting for you / 待你处理" list in the conversation with the same fields.
-   "Already claimed", "not eligible" or "region not supported" are not holds: record them with `ledger.py claim <id> --failed --result "..."`. / 「已领过、不符合资格、地区不支持」不算待处理，用 `--failed` 记录。
-6. Record successes: what was received, where to see it, when it expires (for trials: when billing starts and how to cancel) — `ledger.py claim <id> --result "..."`. / 领到了就记录：领到什么、在哪查看、何时过期（试用类写上何时开始扣费、怎么取消）。
+   "Already claimed", "not eligible", "region not supported" or "offer gone" are not holds: record them with `ledger.py claim <id> --failed --result "..."` — final, never retried. / 「已领过、不符合资格、地区不支持、活动没了」不算待处理，用 `--failed` 记录，之后不再重试。
+6. Record successes: what was received, where to see it, how to cancel — `ledger.py claim <id> --result "..." --expires <when it ends / billing starts>`. With `--expires`, the digest and `ledger.py alerts` remind the user 72h before. / 领到了就记录：领到什么、在哪查看、怎么取消；加 `--expires <到期或开始扣费时间>`，提前 72 小时提醒用户。
 7. When the batch is done, give the user the "🙋 Waiting for you / 待你处理" list grouped by reason (`ledger.py digest` puts it first). **Batch the sign-ins**: on a cloud computer, start one take-over and let the user sign in to every site on the login list; locally, ask them to sign in in their browser. When they say "continue / 继续领", run `ledger.py list --status pending` and retry each; items that still need them get held again. / 整批跑完，把「待你处理」按原因分组交给用户。**登录合并成一次**：云电脑上发起一次接管，让用户把清单上的网站都登录好；之后说「继续领」，就逐条重试，还需要用户处理的再放回清单。
 
 ## Modes / 模式

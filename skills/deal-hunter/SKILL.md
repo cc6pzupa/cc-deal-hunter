@@ -16,7 +16,24 @@ Files in this skill / 本 skill 的文件：
 - `references/claiming.md` — browser sign-in per platform, claim flow, stop rules / 各平台浏览器怎么登录、领取流程、停止条件
 - `scripts/ledger.py` — local ledger: de-dupe, auto-archive, claim log, digest (Python stdlib only) / 本地账本
 - `scripts/dashboard.html` — board template used by `ledger.py dashboard` / 看板模板
-- `scripts/feeds.py` — read any RSS/Atom feed as JSON / 读 RSS、Atom 源
+- `scripts/feeds.py` — read any RSS/Atom feed as JSON, newest first, `--grep` to filter / 读 RSS、Atom 源，可按关键词过滤
+
+Paths are relative to this skill's folder: run the scripts as `python3 <skill dir>/scripts/ledger.py …`. / 路径相对本 skill 目录。
+
+Ledger cheat sheet / 账本常用命令：
+
+| When 时机 | Command 命令 |
+|---|---|
+| before searching 搜之前 | `ledger.py list --status active --brief` |
+| re-check old items 复核旧条目 | `ledger.py list --stale 3 --brief` |
+| record 记账 | `echo '[...]' \| ledger.py add` |
+| pick what to claim 挑能领的 | `ledger.py list --claimable` |
+| needs the user 需要用户 | `ledger.py hold <id> --reason … --note … --url …` |
+| claimed 领到了 | `ledger.py claim <id> --result "…" [--expires <when it ends / bills>]` |
+| final no 确定领不了 | `ledger.py claim <id> --failed --result "not eligible"` |
+| offer ended early 提前结束 | `ledger.py archive <id>` |
+| after the batch 整批之后 | `ledger.py dashboard` → `ledger.py alerts` → `ledger.py digest --lang zh\|en` |
+| save a profile field 存资料 | `ledger.py config --profile-set address.city=… address.postcode=…` |
 
 ## 0. Install = full setup / 安装即完成全部设置
 
@@ -64,8 +81,11 @@ How to build it on each platform / 各平台怎么建：
 
 ## 1. Discover / 发现
 
-Search per `references/sources.md`, only the user's categories. First run `ledger.py list --status active --brief` to see what is already tracked.
-按 `references/sources.md` 搜索用户关心的类别；先运行 `ledger.py list --status active --brief`，避免重复。
+Search per `references/sources.md`, only the user's categories (`interests` in `ledger.py config`). First run `ledger.py list --status active --brief` to see what is already tracked.
+按 `references/sources.md` 搜索用户关心的类别（`ledger.py config` 里的 `interests`）；先运行 `ledger.py list --status active --brief`，避免重复。
+
+**Re-check what you already track.** Offers change or end early without notice. Each run, take `ledger.py list --stale 3 --brief` (not re-verified for 3 days), open each official page again: still on → re-add it with `verified: true` (refreshes the check time and any changed terms); ended → `ledger.py archive <id>`.
+**复核已有条目。** 活动经常悄悄改条件或提前结束。每轮取 `ledger.py list --stale 3 --brief`（3 天没核对的），重新打开官方页：还在就带 `verified: true` 再 `add` 一次（刷新核对时间和变化的条款）；已结束就 `ledger.py archive <id>`。
 
 ## 2. Verify (most important) / 核对（最重要）
 
@@ -88,8 +108,8 @@ Items seen only second-hand (forums, reposts, aggregators) with no official sour
 echo '[{...}, {...}]' | python3 scripts/ledger.py add
 ```
 
-Fields: `ledger.py add --help`. Required: `title`, `category`, `official_url`, `cost_type`, `sources`. The same offer (same official URL, or same vendor + title) is merged, not duplicated. Expired items are archived automatically on every run. Write `title`/`offer` in the user's language.
-必填字段同上；同一活动自动合并来源；过期自动归档。`title`、`offer` 用用户的语言写。
+Fields: `ledger.py add --help`. Required: `title`, `category`, `official_url`, `cost_type`, `sources`. Fill `needs` (card/kyc/phone/captcha/wallet) with what claiming will hit, so `free_only` skips the ones needing a card, KYC or wallet. The same offer (same official URL ignoring tracking params, or same vendor + title) is merged, not duplicated. Expired items are archived automatically on every run; if a verified re-add shows a new future deadline (renewed / extended), it comes back from the archive. Write `title`/`offer` in the user's language.
+必填字段同上；`needs` 写清领取会遇到的门槛（绑卡/实名/手机号/人机验证/钱包），`free_only` 会跳过要绑卡、实名、钱包的。同一活动（官方链接去掉跟踪参数后相同，或厂商+名称相同）自动合并来源；过期自动归档；核对过的新截止时间在未来（续期/延期）会自动从档案恢复。`title`、`offer` 用用户的语言写。
 
 ## 4. Claim / 领取
 
@@ -101,10 +121,10 @@ Read `references/claiming.md` first. In short / 先读 `references/claiming.md`�
 - With `auto_claim=free_only` (default), claim `cost_type=free`, `verified=true` items with no card/KYC/wallet straight away. / `free_only`（默认）真正免费、已核对、不绑卡不实名的直接领。
 - **Sign-up forms / 注册表单**：fill them yourself, don't park them. / 自己填，不进待处理。
   - Name, email: from the signed-in Google account. / 姓名、邮箱：用已登录的 Google 账号里的。
-  - Every other ordinary field — birthday/age/18+, gender, occupation, job title, company, company size, industry, use case, experience, team size, "how did you hear about us" — answer from the saved profile: `ledger.py config --profile` (generated once with reasonable adult values, birthday at age 25–35, then reused on every site so answers stay consistent). Country, timezone, language: keep what the form pre-selects. Leave marketing opt-ins unchecked. Without the script, generate such a profile once, remember it, and reuse it. Any field not in the profile: pick the most ordinary, plausible answer and add it to the profile for next time.
+  - Every other ordinary field — birthday/age/18+, gender, occupation, job title, company, company size, industry, use case, experience, team size, "how did you hear about us" — answer from the saved profile: `ledger.py config --profile` (generated once with reasonable adult values, birthday at age 25–35, then reused on every site so answers stay consistent). Country, timezone, language: keep what the form pre-selects. Leave marketing opt-ins unchecked. Without the script, generate such a profile once, remember it, and reuse it. Any field not in the profile: pick the most ordinary, plausible answer and add it for next time (`ledger.py config --profile-set key=value`).
     其他普通字段——生日/年龄/是否满 18 岁、性别、职业、职位、公司、公司规模、行业、用途、经验、团队人数、"从哪知道的"——都按保存的资料填：`ledger.py config --profile`（第一次生成一套合理的成年人资料，生日 25–35 岁，之后所有网站都用同一套，保持一致）。国家、时区、语言保持表单默认选中的。营销订阅不勾。不能跑脚本就自己生成一套记住，之后一直用。资料里没有的字段，选最普通合理的答案，并补进资料里下次复用。
-  - **Phone number**: the first time a form needs one, ask the user for it in one line, save it (`ledger.py config --set phone=+1...`) and reuse it on every later form without asking again. The SMS code itself still comes from the user — if they aren't around, park it as `code` and move on. / **手机号**：第一次遇到时用一句话问用户要，存下来（`ledger.py config --set phone=...`），之后的表单直接复用、不再问。短信验证码还是要用户给；用户不在就放进待处理（`code`），接着领下一条。
-  - **Address** (forms that ask for one but don't verify it): look up the browser's IP location (e.g. open https://ipinfo.io in the browser) for country, state/province, city and postcode, then search the map (Google Maps / OpenStreetMap) for a **public, non-residential place** in that city — a library, city hall, shopping mall — and use its street address. Do this once, save it in the profile's `address`, and reuse it. Never use a private home address. / **地址**（只要填、不核验的表单）：在浏览器里查 IP 位置（如打开 https://ipinfo.io ）拿到国家、州省、城市、邮编，再在地图（Google 地图 / OpenStreetMap）上找这个城市里一个**公共的、非住宅的地点**——图书馆、市政厅、商场——用它的街道地址。只生成一次，存进资料的 `address`，之后复用。不用任何私人住宅地址。
+  - **Phone number**: the first time a form needs one, ask the user for it in one line (if they're not around, park the item as `other` with note "phone" and keep going), save it (`ledger.py config --set phone=+1...`) and reuse it on every later form without asking again. The SMS code itself still comes from the user — if they aren't around, park it as `code` and move on. / **手机号**：第一次遇到时用一句话问用户要，存下来（`ledger.py config --set phone=...`），之后的表单直接复用、不再问。短信验证码还是要用户给；用户不在就放进待处理（`code`），接着领下一条。
+  - **Address** (forms that ask for one but don't verify it): look up the browser's IP location (e.g. open https://ipinfo.io in the browser) for country, state/province, city and postcode, then search the map (Google Maps / OpenStreetMap) for a **public, non-residential place** in that city — a library, city hall, shopping mall — and use its street address. Do this once, save it with `ledger.py config --profile-set address.line1=… address.city=… address.state=… address.postcode=… address.country=…`, and reuse it. Never use a private home address. / **地址**（只要填、不核验的表单）：在浏览器里查 IP 位置（如打开 https://ipinfo.io ）拿到国家、州省、城市、邮编，再在地图（Google 地图 / OpenStreetMap）上找这个城市里一个**公共的、非住宅的地点**——图书馆、市政厅、商场——用它的街道地址。只生成一次，用 `ledger.py config --profile-set address.city=…` 等存进资料，之后复用。不用任何私人住宅地址。
   - Real-name verification, ID numbers, payment details, and addresses for banking / KYC / billing / shipping / tax are verified, so they are not generated: park as `kyc` / `card`. / 实名、证件号、支付信息，以及银行、实名认证、账单、收货、报税用的地址都会被核验，不生成，放进待处理。
 - **Email verification codes: get them yourself.** When a site emails a code or a confirmation link, open https://mail.google.com in the same browser (the user's Google is signed in), find the newest message from that site, and enter the code or open the link. Use the platform's Gmail connector instead if it has one. Only if nothing arrives within a couple of minutes, park it as `code`.
   **邮箱验证码自己去取。** 网站发了邮箱验证码或确认链接，就在同一个浏览器打开 https://mail.google.com （Google 已登录），找到这个网站最新的那封邮件，填验证码或点确认链接；平台有 Gmail 连接器就用连接器。等几分钟还没收到，才放进待处理（`code`）。
@@ -114,11 +134,12 @@ Read `references/claiming.md` first. In short / 先读 `references/claiming.md`�
   **整批不停。** 遇到需要用户本人处理的（登录、绑卡、付款、充值、实名、短信验证码、自己解 3 次没过的人机验证、钱包签名、条款确认、网站拦截自动操作），用 `ledger.py hold` 放进「待你处理」，**接着领下一条**。
 - After the whole batch, show the "🙋 Waiting for you / 待你处理" list grouped by reason (the digest puts it at the top). Sign-ins are batched: the user takes over once, signs in to all those sites, then says "continue claiming / 继续领" — run `ledger.py list --status pending` and retry each.
   整批跑完再把「待你处理」按原因分组给用户（日报会放在最上面）。要登录的合并成一次：用户接管一次、把这些网站都登录好，说「继续领」，你再运行 `ledger.py list --status pending` 逐条重试。
-- Successful claims: `ledger.py claim <id> --result "what was received"` (this also clears a hold). / 领到了就记录，同时会从待处理里移除。
+- Successful claims: `ledger.py claim <id> --result "what was received, where to see it"` (this also clears a hold). For trials and time-limited credits add `--expires <ISO time it ends or billing starts>` — you'll be reminded 72h before so the user can cancel in time. / 领到了就记录，同时会从待处理里移除。试用和限时额度加 `--expires <到期或开始扣费时间>`，提前 72 小时会提醒用户取消，免得扣费。
+- Final "no" — already claimed, not eligible, region not supported, offer gone: `ledger.py claim <id> --failed --result "why"`. It is **never retried**. Don't use `--failed` for things the user can fix — those are holds. / 确定领不了（领过、不符合资格、地区不支持、活动没了）：`--failed` 记录，**之后不再重试**。用户能解决的不要用 `--failed`，放进待处理。
 
 ## 5. Report / 汇报
 
-After each run, refresh the board (`ledger.py dashboard`), then reply with a short digest — `python3 scripts/ledger.py digest --lang zh|en`:
+After each run, refresh the board (`ledger.py dashboard`), then reply with a short digest — `python3 scripts/ledger.py digest --lang zh|en` (it also lists claimed trials about to bill, "⏰"):
 每轮跑完先刷新看板，再回一份简短日报：
 
 A New today 今日新发现 · B Top value 高价值排行 · C AI · D Crypto · E Banks & cards 银行与卡 · F VPS & cloud VPS 与云 · G Ending within 48h 即将截止 · H Archive count 已结束档案
@@ -131,8 +152,9 @@ Each item shows title, category, offer, value, cost type, conditions, regions, d
 This is a recurring job, not a one-off. **Create the schedule during install, without asking**: every 2 hours, using the platform's own scheduler — Grok Bot / ChatGPT Work scheduled tasks, Muse Space background updates, Claude scheduled tasks or `/loop`, or cron where you have a shell. Tell the user in one line that it's on and how to change or stop it ("every 4 hours", "only mornings", "stop").
 这是一个定时任务，不是跑一次就完。**安装时就设好定时，不用问**：每 2 小时一次，用平台自己的定时功能（Grok Bot / ChatGPT Work 的定时任务、Muse Space 的后台更新、Claude 的定时任务或 `/loop`，有 shell 就用 cron）。用一句话告诉用户已开启，以及怎么改或关（"改成 4 小时一次""只在早上跑""停掉"）。
 
-Each scheduled run / 每次定时运行：discover → verify → record → claim per `auto_claim` → refresh the board → **notify only** when there are new high-value items, items ending within 48h, or new "Waiting for you" items; stay silent otherwise.
-发现 → 核对 → 记账 → 按 `auto_claim` 领取 → 刷新看板 → **只在**有新的高价值活动、48 小时内截止、或新的待你处理时才提醒，其余时候不打扰。
+Each scheduled run / 每次定时运行：discover → re-check stale items → verify → record → claim per `auto_claim` → refresh the board → run `ledger.py alerts`. **Notify only if it says `"notify": true`**, and only about the items it lists (new high-value ≥ `alert_min_usd` (default $50), ending within 48h, new "Waiting for you", trials about to bill, new risk alerts). Each item is reported once; stay silent otherwise.
+发现 → 复核旧条目 → 核对 → 记账 → 按 `auto_claim` 领取 → 刷新看板 → 运行 `ledger.py alerts`。**只有它返回 `"notify": true` 才提醒**，而且只说它列出的那几条（新的高价值（≥ `alert_min_usd`，默认 $50）、48 小时内截止、新的待你处理、快扣费的试用、新的风险）。同一条只提醒一次，其余时候不打扰。
+Without the script, keep a short "already told the user" list yourself and apply the same rule. / 不能跑脚本就自己记一份「已提醒过」清单，按同样规则。
 
 Cron example (local) / 本机 cron 示例：`0 */2 * * * <agent CLI> "run deal-hunter"` — use whatever non-interactive command the user's agent provides. / 换成用户所用 agent 的非交互命令。
 

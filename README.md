@@ -79,7 +79,7 @@ tests/                      脚本的冒烟测试：python3 -m unittest discover
 
 ## 数据源
 
-以中文来源为主：每轮先读 24 个免费、免登录的中文来源（网站、论坛和 Telegram 公开频道），覆盖 AI、香港和美国银行卡、Crypto、VPS、软件游戏限免和综合线报，再上网搜。需要时可以加上十几个英文来源。每条都回官方页核对。完整清单见 [`sources.md`](skills/deal-hunter/references/sources.md)。
+以中文来源为主：每轮先读 23 个免费、免登录的中文来源（网站、论坛和 Telegram 公开频道），覆盖 AI、香港和美国银行卡、Crypto、VPS、软件限免和综合线报，再上网搜。需要时可以加上十几个英文来源。每条都回官方页核对。完整清单见 [`sources.md`](skills/deal-hunter/references/sources.md)。
 
 ## 许可
 
@@ -143,7 +143,7 @@ Local agents claim through your own browser (Claude in Chrome and similar extens
 
 ### Data sources
 
-Built-in sources are free and need no login: 24 Chinese ones (sites, forums and public Telegram channels) by default, plus 18 English feeds with `--en`, covering AI, banks, crypto, VPS, software and games, and general freebies. Then it searches official announcements and communities. Every lead is verified on the official page. Full list: [`sources.md`](skills/deal-hunter/references/sources.md).
+Built-in sources are free and need no login: 23 Chinese ones (sites, forums and public Telegram channels) by default, plus 16 English feeds with `--en`, covering AI, banks, crypto, VPS, software, and general freebies. Then it searches official announcements and communities. Every lead is verified on the official page. Full list: [`sources.md`](skills/deal-hunter/references/sources.md).
 
 ### License
 

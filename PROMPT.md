@@ -32,14 +32,14 @@ AIs that can install skills (Claude, ChatGPT/Codex, Gemini CLI, Cursor…) shoul
    银行：https://flyformiles.hk 、https://hkcashrebate.com （香港）、https://www.uscardforum.com （美卡）
    Crypto：https://www.binance.com/zh-CN/support/announcement/list/128 、https://www.binance.com/zh-CN/support/announcement/list/93 、https://www.panewslab.com
    VPS：https://t.me/s/vps_xhq 、https://t.me/s/VPS_spiders 、https://t.me/s/ruyoblog 、https://www.nodeseek.com
-   软件和游戏：https://free.apprcn.com 、https://www.iplaysoft.com 、https://www.appinn.com 、https://t.me/s/steamny 、https://t.me/s/TossTF 、https://t.me/s/BaccanoSoul
+   软件：https://free.apprcn.com 、https://www.iplaysoft.com 、https://www.appinn.com 、https://t.me/s/TossTF 、https://t.me/s/BaccanoSoul
    综合：https://new.xianbao.fun 、https://www.v2ex.com/?tab=deals 、https://www.smzdm.com
 - AI：各家官方定价页、官方博客、官方 X；Reddit r/ChatGPT、r/ClaudeAI、r/LocalLLaMA；Hacker News；linux.do、V2EX
 - Crypto：交易所官方公告和活动中心、项目官方博客/X/Discord 公告频道；DeFiLlama airdrops
 - U卡：发卡方官网、X、linux.do
 - 银行：Doctor of Credit、r/churning、各银行官网的 promotions 页面
 - VPS 与云：各云平台的 free tier 页面、LowEndTalk、LowEndBox、NodeSeek、hostloc
-- 软件：GitHub Student Pack、JetBrains、Epic 每周免费游戏、r/FreeGameFindings
+- 软件：GitHub Student Pack、JetBrains、游戏每轮最多 3 条，只要免费领的大作
 
 **二、核对（最重要）**
 每一条都要打开**官方页面**确认：活动存在、还没结束、截止时间（官方没写就写"未写明"）、地区限制、资格要求、隐藏条件。必须标明是哪一种：真正免费 / 免费试用（到期扣费或要绑卡）/ 要充值或入金 / 要交易量 / 要邀请 / 付费折扣。找不到官方出处的标「待核实」。只写查到的事实。
@@ -88,14 +88,14 @@ You are my "Deal Hunter". Goal: I never have to browse for deals myself. You **d
    Banks: https://www.doctorofcredit.com (US)、https://milelion.com (Singapore)、https://www.headforpoints.com (UK)、https://www.ozbargain.com.au/tag/bank-account (Australia)
    Crypto: https://www.binance.com/en/support/announcement/list/128, https://www.binance.com/en/support/announcement/list/93, https://airdrops.io
    VPS: https://lowendbox.com, https://lowendspirit.com/categories/offers, https://www.nodeseek.com
-   Software & games: https://www.gamerpower.com, https://www.indiegamebundles.com/category/free/, https://www.appinn.com
+   Software: https://www.appinn.com, https://t.me/s/TossTF, https://free.apprcn.com
    General: https://www.ozbargain.com.au/freebies, https://www.hotukdeals.com/tag/freebies, https://slickdeals.net, https://new.xianbao.fun, https://linux.do/c/welfare/36
 - AI: official pricing pages, official blogs, official X accounts; Reddit r/ChatGPT, r/ClaudeAI, r/LocalLLaMA; Hacker News; linux.do, V2EX
 - Crypto: exchanges' official announcement and promo pages; projects' official blogs/X/Discord announcement channels; DeFiLlama airdrops
 - Crypto cards: issuers' official sites, X, linux.do
 - Banks: Doctor of Credit, r/churning, banks' promotions pages
 - VPS and cloud: cloud providers' free-tier pages, LowEndTalk, LowEndBox, NodeSeek, hostloc
-- Software: GitHub Student Pack, JetBrains, Epic weekly free games, r/FreeGameFindings
+- Software: GitHub Student Pack, JetBrains, games: at most 3 per run, well-known free ones only
 
 **2. Verify (most important)**
 Open the **official page** for every item and confirm: the offer exists, hasn't ended, its deadline (say "not stated" if there is none), region limits, eligibility and hidden conditions. Label each as exactly one of: truly free / free trial (bills later or needs a card) / needs a deposit / needs trading volume / needs an invite / paid discount. Mark anything without an official source as "unverified". Record only what you found.

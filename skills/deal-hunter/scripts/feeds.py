@@ -26,6 +26,9 @@ FREE = r"\bfree\b|giveaway|bonus|credit|trial|\$0|lifetime|100% off"
 BANK = r"bonus|sign.?up|welcome|cashback|cash back|miles|points|offer|free|apply"
 # Cracks, exploits, account sales: never a legitimate deal / 破解、漏洞、卖号不算羊毛
 DROP = re.compile(r"破解|激活工具|激活码生成|注册机|漏洞|绕过|成品号|卖号|出号|卡网|盗版|代充|key ?分享|自动化脚本包", re.I)
+# Games: only from GAME_SOURCE, newest 3; dropped everywhere else / 游戏只从一个来源拿最新 3 条，其他来源里的都去掉
+GAME = re.compile(r"喜加[一二三四五]|\bEpic\b|\bSteam\b|\bGOG\b|\bPS[45]\b|\bXbox\b|游戏|手游|端游|电玩|赛博领鸡蛋|video game", re.I)
+GAME_SOURCE = "https://free.apprcn.com/feed/"
 CHINESE = [
     ("ai", "https://rhinoloot.pages.dev/feed.xml", None, 60),  # non-commercial use only; no query string (robots.txt) / 禁止商用，不带参数
     ("ai", "https://t.me/s/Free_to_AI", CN, 30),
@@ -45,7 +48,6 @@ CHINESE = [
     ("software", "https://feed.iplaysoft.com/", CN, None),
     ("software", "https://www.appinn.com/feed/", CN, 14),
     ("software", "https://www.ithome.com/rss/", r"限免|喜加一|免费领|免费送|白嫖|赠送", None),
-    ("software", "https://t.me/s/steamny", r"喜加一|限免|免费", None),
     ("software", "https://t.me/s/TossTF", r"限免|兑换码", None),
     ("software", "https://t.me/s/Apps_Share", r"限免|免费|兑换", None),
     ("software", "https://t.me/s/BaccanoSoul", r"限免|限时免费|喜加一", None),
@@ -66,8 +68,6 @@ ENGLISH = [
     ("crypto", "https://airdrops.io/feed/", None, 30),
     ("vps", "https://lowendbox.com/feed/", None, None),
     ("vps", "https://lowendspirit.com/categories/offers/feed.rss", None, 30),
-    ("software", "https://www.gamerpower.com/rss/giveaways", None, None),
-    ("software", "https://www.indiegamebundles.com/category/free/feed/", None, None),
     ("general", "https://www.ozbargain.com.au/freebies/feed", None, None),
     ("general", "https://www.hotukdeals.com/rss/tag/freebies", None, None),
     ("general", "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1", FREE, None),
@@ -145,9 +145,14 @@ def read(url, limit, since, pat=None, drop=None):
     out = [o for o in uniq if (not since or not o["_t"] or o["_t"] >= since)
            and (not pat or pat.search(o["title"] + " " + o["summary"]))
            and not (drop and drop.search(o["title"] + " " + o["summary"]))]
+    if drop and url != GAME_SOURCE:
+        out = [o for o in out if not GAME.search(o["title"] + " " + o["summary"])]
     out.sort(key=lambda o: o["_t"].timestamp() if o["_t"] else 0, reverse=True)  # newest first / 最新的在前
     for o in out:
         del o["_t"]
+    if drop and url == GAME_SOURCE:
+        games = [o for o in out if GAME.search(o["title"])]
+        out = [o for o in out if o not in games[3:]]
     return out[:limit]
 
 

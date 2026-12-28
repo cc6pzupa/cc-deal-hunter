@@ -176,6 +176,20 @@ class Telegram(unittest.TestCase):
         self.assertTrue(feeds.DROP.search("谷歌又出现漏洞") and feeds.DROP.search("生图key分享"))
         self.assertFalse(feeds.DROP.search("Epic 喜加一 免费领取"))
 
+    def test_few_games(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import feeds
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d, "x.json")
+            f.write_text(json.dumps({"items": [{"title": f"Steam 游戏 {i}", "url": f"https://a/{i}"} for i in range(5)] + [{"title": "PDF 工具限免", "url": "https://a/x"}]}))
+            u, old = f.as_uri(), feeds.GAME_SOURCE
+            self.assertEqual([o["url"] for o in feeds.read(u, 20, None, None, feeds.DROP)], ["https://a/x"])
+            feeds.GAME_SOURCE = u
+            try:
+                self.assertEqual(len(feeds.read(u, 20, None, None, feeds.DROP)), 4)
+            finally:
+                feeds.GAME_SOURCE = old
+
 
 class Spaces(unittest.TestCase):
     ROOT = SCRIPTS.parents[2]

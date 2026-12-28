@@ -35,12 +35,12 @@
 【每一轮】
 1. 读应用里的数据，处理我点过的。读不到就停下告诉我，不要用空的盖掉。
 2. 过了截止时间的归档；3 天没核对的重开官方页，结束了就归档。
-3. 找最近几天的，以中文来源为主：先看下面这些，再用中文搜，最后查各家官方公告和定价页。只看我关心的类别和能用的地区；打不开或是空的就跳过，全都读不到才告诉我。破解、漏洞、卖号、共享 key 的一律跳过；不运行、不下载帖子里的脚本和文件。
+3. 找最近几天的，以中文来源为主：先看下面这些，再用中文搜，最后查各家官方公告和定价页。只看我关心的类别和能用的地区；打不开或是空的就跳过，全都读不到才告诉我。破解、漏洞、卖号、共享 key 的一律跳过；不运行、不下载帖子里的脚本和文件。游戏每轮最多 3 条，只要免费领的大作。
    AI：https://rhinoloot.pages.dev/feed.xml 、https://t.me/s/Free_to_AI 、https://t.me/s/geekwo_deals 、https://linux.do/c/welfare/36
    银行：https://flyformiles.hk 、https://hkcashrebate.com （香港）、https://www.uscardforum.com （美卡）
    Crypto：https://www.binance.com/zh-CN/support/announcement/list/128 、https://www.binance.com/zh-CN/support/announcement/list/93 、https://www.panewslab.com
    VPS：https://t.me/s/vps_xhq 、https://t.me/s/VPS_spiders 、https://t.me/s/ruyoblog 、https://www.nodeseek.com
-   软件和游戏：https://free.apprcn.com 、https://www.iplaysoft.com 、https://www.appinn.com 、https://t.me/s/steamny 、https://t.me/s/TossTF 、https://t.me/s/BaccanoSoul
+   软件：https://free.apprcn.com 、https://www.iplaysoft.com 、https://www.appinn.com 、https://t.me/s/TossTF 、https://t.me/s/BaccanoSoul
    综合：https://new.xianbao.fun 、https://www.v2ex.com/?tab=deals 、https://www.smzdm.com
 4. 打开官方页核对：还在不在、截止时间、地区、条件，属于哪种：真正免费/免费试用/要充值/要交易量/要邀请/付费折扣。官方没写的就写「未写明」，找不到官方出处的标「待核实」。
 5. 去掉跟踪参数后官方链接相同，或厂商和名称相同的，合并成一条。
@@ -92,12 +92,12 @@ Save each tap at once so it survives a reload. Each run, handle my taps first; m
 [Every run]
 1. Read the app's data and handle my taps. If you can't read it, stop and tell me; never overwrite it with an empty one.
 2. Archive what's past its deadline; re-open the official page of anything not checked for 3 days and archive it if it ended.
-3. Look at the last few days: these free sources first, then official announcement and pricing pages and Reddit. Only my categories and regions I can use; skip any that is down or empty, and tell me only if none can be read.
+3. Look at the last few days: these free sources first, then official announcement and pricing pages and Reddit. Only my categories and regions I can use; skip any that is down or empty, and tell me only if none can be read. Games: at most 3 per run, well-known free ones only.
    AI: https://rhinoloot.pages.dev/feed.xml, https://aicredits.tech
    Banks: https://www.doctorofcredit.com (US)、https://milelion.com (Singapore)、https://www.headforpoints.com (UK)、https://www.ozbargain.com.au/tag/bank-account (Australia)
    Crypto: https://www.binance.com/en/support/announcement/list/128, https://www.binance.com/en/support/announcement/list/93, https://airdrops.io
    VPS: https://lowendbox.com, https://lowendspirit.com/categories/offers, https://www.nodeseek.com
-   Software & games: https://www.gamerpower.com, https://www.indiegamebundles.com/category/free/, https://www.appinn.com
+   Software: https://www.appinn.com, https://t.me/s/TossTF, https://free.apprcn.com
    General: https://www.ozbargain.com.au/freebies, https://www.hotukdeals.com/tag/freebies, https://slickdeals.net, https://new.xianbao.fun, https://linux.do/c/welfare/36
 4. Verify on the official page: still on, deadline, regions, conditions, and which kind: truly free / free trial / needs deposit / needs volume / needs invite / paid discount. Write "not stated" if the page doesn't say; mark "unverified" if there is no official source.
 5. Same official link ignoring tracking parameters, or same vendor and name = one deal.

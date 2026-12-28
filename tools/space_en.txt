@@ -23,12 +23,12 @@ Save each tap at once so it survives a reload. Each run, handle my taps first; m
 [Every run]
 1. Read the app's data and handle my taps. If you can't read it, stop and tell me; never overwrite it with an empty one.
 2. Archive what's past its deadline; re-open the official page of anything not checked for 3 days and archive it if it ended.
-3. Look at the last few days: these free sources first, then official announcement and pricing pages and Reddit. Only my categories and regions I can use; skip any that is down or empty, and tell me only if none can be read.
+3. Look at the last few days: these free sources first, then official announcement and pricing pages and Reddit. Only my categories and regions I can use; skip any that is down or empty, and tell me only if none can be read. Games: at most 3 per run, well-known free ones only.
    AI: https://rhinoloot.pages.dev/feed.xml, https://aicredits.tech
    Banks: https://www.doctorofcredit.com (US)、https://milelion.com (Singapore)、https://www.headforpoints.com (UK)、https://www.ozbargain.com.au/tag/bank-account (Australia)
    Crypto: https://www.binance.com/en/support/announcement/list/128, https://www.binance.com/en/support/announcement/list/93, https://airdrops.io
    VPS: https://lowendbox.com, https://lowendspirit.com/categories/offers, https://www.nodeseek.com
-   Software & games: https://www.gamerpower.com, https://www.indiegamebundles.com/category/free/, https://www.appinn.com
+   Software: https://www.appinn.com, https://t.me/s/TossTF, https://free.apprcn.com
    General: https://www.ozbargain.com.au/freebies, https://www.hotukdeals.com/tag/freebies, https://slickdeals.net, https://new.xianbao.fun, https://linux.do/c/welfare/36
 4. Verify on the official page: still on, deadline, regions, conditions, and which kind: truly free / free trial / needs deposit / needs volume / needs invite / paid discount. Write "not stated" if the page doesn't say; mark "unverified" if there is no official source.
 5. Same official link ignoring tracking parameters, or same vendor and name = one deal.

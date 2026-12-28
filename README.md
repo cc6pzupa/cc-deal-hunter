@@ -16,6 +16,8 @@
 
 **方法二：复制一段话。** 打开 [`PROMPT.md`](PROMPT.md)，复制「中文版」那一段发给它。
 
+**方法三：Space 版（推荐给有长期空间的 AI）。** 用 Muse 的 Space，或 ChatGPT、Perplexity、Manus 的 Project，打开 [`SPACE.md`](SPACE.md)：指令、账本、看板都长期放在空间里，定时任务换了新会话也能接着干。Grok Bot、Gemini 的做法也在里面。
+
 几个建议：
 - **装好就全部就绪**：发完那句话，它会一次性做完——查登录、建看板、设定时、跑第一轮，然后给你一条汇报，你不用再说别的。
 - **默认定时**：安装时它会自己设好每 2 小时跑一次（用平台的定时任务），只在有新的高价值、快截止或待你处理时提醒你；想改就说「改成 4 小时一次」「停掉」。
@@ -25,8 +27,8 @@
 - 第一次在云电脑登录 Google，Google 会让你在手机上点一个数字确认——**它会直接把数字告诉你**，你在手机上点同样的数字就行。
 - 建议用一个专门薅羊毛的账号，不要在云电脑里登录主力邮箱、银行或交易所账号。
 
-> **给 AI 看的说明 / For AI agents**：「安装」= 在这一轮里把全部设置做完，不要只复制文件就停。不能安装 skill 的（Grok Bot、Muse、ChatGPT Work 等）：读取 [`PROMPT.md`](PROMPT.md) 里用户语言的那一段，当作长期指令，**立刻**按它开头的五步做完：查 Google 登录（没登录直接弹接管）→ 建看板 → 设每 2 小时定时 → 跑第一轮 → 一条消息汇报。能安装 skill 的：把 `skills/deal-hunter/` 复制到 skills 目录，然后**立刻**按 `SKILL.md` 第 0 节同样做完这五步。
-> "Install" means finishing the whole setup in this turn, not just copying files. If you can't install skills (Grok Bot, Muse, ChatGPT Work…), take the block in the user's language from [`PROMPT.md`](PROMPT.md) as standing instructions and **immediately** do its five setup steps: Google sign-in check (take-over if signed out) → build the board → create the 2-hour schedule → run the first batch → report in one message. If you can install skills, copy `skills/deal-hunter/` into your skills directory and **immediately** do the same five steps from §0 of `SKILL.md`.
+> **给 AI 看的说明 / For AI agents**：「安装」= 在这一轮里把全部设置做完，不要只复制文件就停。不能安装 skill 的（Grok Bot、Muse、ChatGPT Work 等）：有长期空间（Space / Project）的读取 [`SPACE.md`](SPACE.md)，否则读取 [`PROMPT.md`](PROMPT.md) 里用户语言的那一段，当作长期指令，**立刻**按它开头的五步做完：查 Google 登录（没登录直接弹接管）→ 建看板 → 设每 2 小时定时 → 跑第一轮 → 一条消息汇报。能安装 skill 的：把 `skills/deal-hunter/` 复制到 skills 目录，然后**立刻**按 `SKILL.md` 第 0 节同样做完这五步。
+> "Install" means finishing the whole setup in this turn, not just copying files. If you can't install skills (Grok Bot, Muse, ChatGPT Work…), take the block in the user's language from [`SPACE.md`](SPACE.md) if you have a persistent workspace (Space / Project), otherwise from [`PROMPT.md`](PROMPT.md), as standing instructions and **immediately** do its five setup steps: Google sign-in check (take-over if signed out) → build the board → create the 2-hour schedule → run the first batch → report in one message. If you can install skills, copy `skills/deal-hunter/` into your skills directory and **immediately** do the same five steps from §0 of `SKILL.md`.
 
 ## 不会卡住：「🙋 待你处理」清单
 
@@ -61,10 +63,12 @@ git clone --depth 1 https://github.com/cc6pzupa/cc-deal-hunter /tmp/cc-deal-hunt
 
 ```
 PROMPT.md                   一段话版（中文版 + English），给 Grok Bot、Muse、ChatGPT Work 等
+SPACE.md                    Space 版：Muse Space，以及 ChatGPT、Perplexity、Manus 的 Project 等
 skills/deal-hunter/
   SKILL.md                  主流程（中英双语）：发现 → 核对 → 记账 → 领取 → 汇报 → 定时
   references/sources.md     各类别去哪找、怎么搜
   references/claiming.md    各平台浏览器怎么登录、领取流程、待你处理
+  references/spaces.md      各平台的长期空间：账本、看板、定时放哪里
   scripts/dashboard.html    看板模板（ledger.py dashboard 生成单文件 HTML 看板）
   scripts/ledger.py         本地账本：去重、过期归档、领取记录、待你处理清单、试用扣费提醒、提醒去重（alerts）、A–H 日报（--lang zh|en，只用 Python 标准库）
   scripts/feeds.py          读任意 RSS / Atom 源（--grep 关键词过滤）
@@ -107,6 +111,8 @@ Install this skill: https://github.com/cc6pzupa/cc-deal-hunter
 ```
 
 **Option 2 — paste the prompt.** Copy the English block from [`PROMPT.md`](PROMPT.md#english) and send it.
+
+**Option 3 — Space edition (best where there is a persistent workspace).** For Muse Spaces, or Projects in ChatGPT, Perplexity and Manus, use [`SPACE.md`](SPACE.md): instructions, ledger and board stay in the workspace, so scheduled runs continue even in a new session. Grok Bot and Gemini are covered too.
 
 Tips:
 - **Ready right after install**: after that one line it does everything at once — sign-in check, board, schedule, first run — then sends you one summary; nothing else to say.

@@ -14,6 +14,7 @@ Goal: the user never has to browse for deals. You **discover → verify → clas
 Files in this skill / 本 skill 的文件：
 - `references/sources.md` — where to look for each category / 每类去哪找、怎么搜
 - `references/claiming.md` — browser sign-in per platform, claim flow, stop rules / 各平台浏览器怎么登录、领取流程、停止条件
+- `references/spaces.md` — platforms with a persistent workspace (Muse Spaces; Projects in ChatGPT, Perplexity, Manus; Grok Bot; Gemini) / 带长期空间的平台怎么建账本、看板和定时
 - `scripts/ledger.py` — local ledger: de-dupe, auto-archive, claim log, digest (Python stdlib only) / 本地账本
 - `scripts/dashboard.html` — board template used by `ledger.py dashboard` / 看板模板
 - `scripts/feeds.py` — read any RSS/Atom feed as JSON, newest first, `--grep` to filter / 读 RSS、Atom 源，可按关键词过滤
@@ -77,8 +78,8 @@ What it shows / 看板内容：
 How to build it on each platform / 各平台怎么建：
 - The board is **in Chinese by default** with a 中文/EN toggle; use English only if the user asks. / 看板**默认中文**，右上角可切换英文；用户要求才默认英文。
 - **Can run Python / 能运行 Python**：`python3 scripts/ledger.py dashboard` writes a prebuilt, self-contained HTML board to `~/.deal-hunter/dashboard.html`; open it in the browser and give the user the path. Re-run after every batch. / 生成单文件 HTML 看板，用浏览器打开并把路径告诉用户；每跑完一轮重新生成。
-- **Muse**：create a dedicated Space as the board (Spaces build trackers and boards), with the tiles, tabs and card fields above; update it in the background after each run. / 建一个专门的 Space 当看板，按上面的统计、分栏、卡片字段做；每轮后台更新。
-- **Grok Bot / ChatGPT Work / other cloud computers / 其他云电脑**：build the board as a page on the cloud computer (copy the layout of `scripts/dashboard.html`, fill its `DATA` with the items) or in the platform's canvas/document feature; keep it open and refresh it after each run. / 在云电脑上做成网页（照 `scripts/dashboard.html` 的布局，把数据填进 `DATA`），或用平台的画布/文档功能；保持打开，每轮刷新。
+- **Platforms with a persistent workspace / 带长期空间的平台** (Muse Spaces; Projects in ChatGPT, Perplexity, Manus; Grok Bot; Gemini)：read `references/spaces.md` **before building** — it says where the ledger, board and schedule go on each. / **建之前先读** `references/spaces.md`，里面写了各平台账本、看板、定时放哪里。
+- **Other cloud computers / 其他云电脑**：build the board as a page on the cloud computer (copy the layout of `scripts/dashboard.html`, fill its `DATA` with the items) or in the platform's canvas/document feature; keep it open and refresh it after each run. / 在云电脑上做成网页（照 `scripts/dashboard.html` 的布局，把数据填进 `DATA`），或用平台的画布/文档功能；保持打开，每轮刷新。
 
 ## 1. Discover / 发现
 
@@ -150,8 +151,8 @@ Each item shows title, category, offer, value, cost type, conditions, regions, d
 
 ## 6. Schedule it — by default / 定时运行（默认开启）
 
-This is a recurring job, not a one-off. **Create the schedule during install, without asking**: every 2 hours, using the platform's own scheduler — Grok Bot / ChatGPT Work scheduled tasks, Muse Space background updates, Claude scheduled tasks or `/loop`, or cron where you have a shell. Tell the user in one line that it's on and how to change or stop it ("every 4 hours", "only mornings", "stop").
-这是一个定时任务，不是跑一次就完。**安装时就设好定时，不用问**：每 2 小时一次，用平台自己的定时功能（Grok Bot / ChatGPT Work 的定时任务、Muse Space 的后台更新、Claude 的定时任务或 `/loop`，有 shell 就用 cron）。用一句话告诉用户已开启，以及怎么改或关（"改成 4 小时一次""只在早上跑""停掉"）。
+This is a recurring job, not a one-off. **Create the schedule during install, without asking**: every 2 hours, using the platform's own scheduler — see `references/spaces.md` for Muse, ChatGPT, Perplexity, Manus, Grok Bot and Gemini; Claude scheduled tasks or `/loop`, or cron where you have a shell. Tell the user in one line that it's on and how to change or stop it ("every 4 hours", "only mornings", "stop").
+这是一个定时任务，不是跑一次就完。**安装时就设好定时，不用问**：每 2 小时一次，用平台自己的定时功能（Muse、ChatGPT、Perplexity、Manus、Grok Bot、Gemini 见 `references/spaces.md`；Claude 的定时任务或 `/loop`，有 shell 就用 cron）。用一句话告诉用户已开启，以及怎么改或关（"改成 4 小时一次""只在早上跑""停掉"）。
 
 Each scheduled run / 每次定时运行：discover → re-check stale items → verify → record → claim per `auto_claim` → refresh the board → run `ledger.py alerts`. **Notify only if it says `"notify": true`**, and only about the items it lists (new high-value ≥ `alert_min_usd` (default $50), ending within 48h, new "Waiting for you", trials about to bill, new risk alerts). Each item is reported once; stay silent otherwise.
 发现 → 复核旧条目 → 核对 → 记账 → 按 `auto_claim` 领取 → 刷新看板 → 运行 `ledger.py alerts`。**只有它返回 `"notify": true` 才提醒**，而且只说它列出的那几条（新的高价值（≥ `alert_min_usd`，默认 $50）、48 小时内截止、新的待你处理、快扣费的试用、新的风险）。同一条只提醒一次，其余时候不打扰。

@@ -199,6 +199,9 @@ class Spaces(unittest.TestCase):
         p = subprocess.run([sys.executable, str(self.ROOT / "tools" / "build_spaces.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)
         pages = list((self.ROOT / "spaces").glob("*.md"))
+        readme = (self.ROOT / "README.md").read_text(encoding="utf-8")
+        for page in pages:  # the one-line install lets the AI pick its own page by name / 一句话安装靠这个名单
+            self.assertIn(f"`{page.stem}`", readme)
         self.assertGreaterEqual(len(pages), 10)
         for page in pages:
             blocks = page.read_text(encoding="utf-8").split("```")[1::2]

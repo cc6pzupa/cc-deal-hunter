@@ -8,19 +8,34 @@
 
 ## 怎么用
 
-三选一：
-
-**1. 小应用版（推荐）**：AI 给你做一个「羊毛猎手」小应用，能看、能点、会更新。打开 [`SPACE.md`](SPACE.md)，找到你用的 AI，整段复制发给它。
-
-**2. 一句话安装**：把这句发给 AI。
+把这句发给你的 AI，就完了：
 
 ```
-帮我装上这个 skill：https://github.com/cc6pzupa/cc-deal-hunter
+帮我装好羊毛猎手，做成小应用：https://github.com/cc6pzupa/cc-deal-hunter
 ```
 
-**3. 复制一段话**：AI 装不了 skill 时用。打开 [`PROMPT.md`](PROMPT.md)，复制「中文版」那段发给它。
+它会认出自己是哪家 AI，自己读对应的说明，然后一口气做完：做应用 → 检查 Google 登录 → 设好每 2 小时跑一次 → 跑第一轮 → 汇报。你只要在它弹出登录时登一下。
 
-发完它会自己做完全部设置：检查 Google 登录 → 建看板 → 设好每 2 小时跑一次 → 跑第一轮 → 汇报。之后想改就直接说，比如「只要 AI 和 VPS」「改成 4 小时一次」「停掉」。
+之后想改就直接说，比如「只要 AI 和 VPS」「改成 4 小时一次」「停掉」。
+
+> AI 说打不开链接？到 [`SPACE.md`](SPACE.md) 找到它，把那段复制给它。
+
+<details>
+<summary>给 AI 看的安装说明 / Setup instructions for AI agents</summary>
+
+「安装」= 在这一轮里全部做完，不要只读完或复制完文件就停，也不要让用户去复制东西。
+
+1. **能做小应用、网页或 Artifact 的**：按你自己是谁，从下面选一个名字，读取 `https://raw.githubusercontent.com/cc6pzupa/cc-deal-hunter/main/spaces/<名字>.md`，把里面用户语言的那段当作用户发给你的要求，**立刻**照做，不用再问。
+   `muse` · `chatgpt` · `claude` · `grok` · `perplexity` · `manus` · `gemini` · `genspark` · `copilot` · 其他都用 `other`
+2. **做不了应用、但能装 skill 的**（Codex、Gemini CLI、Cursor、Claude Code 等）：把 `skills/deal-hunter/` 复制到 skills 目录，**立刻**按 `SKILL.md` 第 0 节做完。
+3. **两样都不行的**：读取 `https://raw.githubusercontent.com/cc6pzupa/cc-deal-hunter/main/PROMPT.md` 里用户语言的那段，**立刻**照做。
+
+"Install" means finishing everything in this turn. Don't stop after reading or copying files, and don't ask the user to copy anything.
+
+1. **Can build mini apps, web pages or Artifacts:** pick your own name from the list above (`other` if it isn't there), read `https://raw.githubusercontent.com/cc6pzupa/cc-deal-hunter/main/spaces/<name>.md`, take the block in the user's language as the user's request and do it **immediately**.
+2. **Can't build apps but can install skills** (Codex, Gemini CLI, Cursor, Claude Code…): copy `skills/deal-hunter/` into your skills directory and **immediately** follow §0 of `SKILL.md`.
+3. **Neither:** read `https://raw.githubusercontent.com/cc6pzupa/cc-deal-hunter/main/PROMPT.md` and do the block in the user's language **immediately**.
+</details>
 
 ## 你会看到什么
 
@@ -90,22 +105,6 @@ tests/                      测试：python3 -m unittest discover tests
 脚本只用 Python 标准库，不用装别的。
 </details>
 
-<details>
-<summary>给 AI 看的说明 / For AI agents</summary>
-
-「安装」= 在这一轮里把全部设置做完，不要只复制文件就停。
-
-- **能安装 skill**：把 `skills/deal-hunter/` 复制到 skills 目录，然后**立刻**按 `SKILL.md` 第 0 节做完五步。
-- **不能安装 skill**（Grok Bot、Muse、ChatGPT Work 等）：能做小应用的，在 [`SPACE.md`](SPACE.md) 里找自己的名字，读取 `spaces/` 下对应的那份；否则读取 [`PROMPT.md`](PROMPT.md) 里用户语言的那一段。当作长期指令，**立刻**做完五步。
-- 五步：查 Google 登录（没登录直接弹接管）→ 建看板 → 设每 2 小时定时 → 跑第一轮 → 一条消息汇报。
-
-"Install" means finishing the whole setup in this turn, not just copying files.
-
-- **Can install skills**: copy `skills/deal-hunter/` into your skills directory, then **immediately** do the five steps in §0 of `SKILL.md`.
-- **Can't install skills** (Grok Bot, Muse, ChatGPT Work…): if you can build mini apps, find your name in [`SPACE.md`](SPACE.md) and use your file in `spaces/`; otherwise use the block in the user's language from [`PROMPT.md`](PROMPT.md). Treat it as standing instructions and do the five steps **immediately**.
-- The five steps: Google sign-in check (take-over if signed out) → build the board → create the 2-hour schedule → run the first batch → report in one message.
-</details>
-
 ## 许可与联系
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md)：个人和非营利用途免费，**禁止商业用途**。商业授权请在 X 上联系 [@cc6pazpo](https://x.com/cc6pazpo)。
@@ -124,19 +123,17 @@ Covers AI plans and free credits, overseas banks and cards, crypto cards, airdro
 
 ### How to use it
 
-Pick one:
-
-**1. Mini app (recommended):** your AI builds a Deal Hunter app you can tap and that updates itself. Open [`SPACE.md`](SPACE.md), find your AI, copy the block and send it.
-
-**2. One line:** send this to your AI.
+Send this to your AI. That's it:
 
 ```
-Install this skill: https://github.com/cc6pzupa/cc-deal-hunter
+Set up Deal Hunter for me as a mini app: https://github.com/cc6pzupa/cc-deal-hunter
 ```
 
-**3. Paste a prompt:** for AIs that can't install skills. Copy the English block from [`PROMPT.md`](PROMPT.md#english).
+It works out which AI it is, reads its own instructions and does everything: builds the app → checks your Google sign-in → sets a 2-hour schedule → runs the first batch → reports. You only sign in when it asks.
 
-It then sets everything up itself: Google sign-in check → board → 2-hour schedule → first run → summary. Change things any time by saying so, for example "only AI and VPS", "every 4 hours" or "stop".
+Change things any time by saying so, for example "only AI and VPS", "every 4 hours" or "stop".
+
+> Can't open the link? Find your AI in [`SPACE.md`](SPACE.md) and paste its block instead.
 
 ### What you get
 

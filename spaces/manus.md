@@ -35,7 +35,13 @@
 【每一轮】
 1. 读应用里的数据，处理我点过的。读不到就停下告诉我，不要用空的盖掉。
 2. 过了截止时间的归档；3 天没核对的重开官方页，结束了就归档。
-3. 找最近几天的：先读这些免费来源：https://rhinoloot.pages.dev/feed.xml （AI）、https://aicredits.tech （AI）、https://www.doctorofcredit.com/category/bank-account-bonuses/ （银行）、https://lowendbox.com/feed/ （VPS）、https://www.gamerpower.com/rss/giveaways （游戏）；再搜各家官方公告和定价页、Reddit、LowEndTalk、NodeSeek、linux.do，Crypto 看交易所公告。哪个打不开或是空的就跳过；全都读不到才告诉我。
+3. 找最近几天的，先看这些免费来源，再搜各家官方公告和定价页、Reddit。只看我关心的类别和能用的地区；打不开或是空的就跳过，全都读不到才告诉我。
+   AI：https://rhinoloot.pages.dev/feed.xml 、https://aicredits.tech
+   银行：https://www.doctorofcredit.com （美国）、https://milelion.com （新加坡）、https://www.headforpoints.com （英国）、https://www.ozbargain.com.au/tag/bank-account （澳洲）
+   Crypto：https://www.binance.com/en/support/announcement/list/128 、https://www.binance.com/en/support/announcement/list/93 、https://airdrops.io
+   VPS：https://lowendbox.com 、https://lowendspirit.com/categories/offers 、https://www.nodeseek.com
+   软件和游戏：https://www.gamerpower.com 、https://www.indiegamebundles.com/category/free/ 、https://www.appinn.com
+   综合：https://www.ozbargain.com.au/freebies 、https://www.hotukdeals.com/tag/freebies 、https://slickdeals.net 、https://new.xianbao.fun 、https://linux.do/c/welfare/36
 4. 打开官方页核对：还在不在、截止时间、地区、条件，属于哪种：真正免费/免费试用/要充值/要交易量/要邀请/付费折扣。官方没写的就写「未写明」，找不到官方出处的标「待核实」。
 5. 去掉跟踪参数后官方链接相同，或厂商和名称相同的，合并成一条。
 6. 领取：只自动领已核对、真正免费、不用绑卡、实名、钱包的。用浏览器里我自己登录的账号，一个活动领一份，先核对域名。普通注册信息用我的 Google 账号资料，没有的问我一次并记住。邮箱验证码去我的 Gmail 取。
@@ -86,7 +92,13 @@ Save each tap at once so it survives a reload. Each run, handle my taps first; m
 [Every run]
 1. Read the app's data and handle my taps. If you can't read it, stop and tell me; never overwrite it with an empty one.
 2. Archive what's past its deadline; re-open the official page of anything not checked for 3 days and archive it if it ended.
-3. Search the last few days. Read these free sources first: https://rhinoloot.pages.dev/feed.xml (AI), https://aicredits.tech (AI), https://www.doctorofcredit.com/category/bank-account-bonuses/ (banks), https://lowendbox.com/feed/ (VPS), https://www.gamerpower.com/rss/giveaways (games). Then search official announcement and pricing pages, Reddit, LowEndTalk, NodeSeek and linux.do; for crypto, exchange announcements. Skip any that is down or empty; tell me only if none can be read.
+3. Look at the last few days: these free sources first, then official announcement and pricing pages and Reddit. Only my categories and regions I can use; skip any that is down or empty, and tell me only if none can be read.
+   AI: https://rhinoloot.pages.dev/feed.xml, https://aicredits.tech
+   Banks: https://www.doctorofcredit.com (US)、https://milelion.com (Singapore)、https://www.headforpoints.com (UK)、https://www.ozbargain.com.au/tag/bank-account (Australia)
+   Crypto: https://www.binance.com/en/support/announcement/list/128, https://www.binance.com/en/support/announcement/list/93, https://airdrops.io
+   VPS: https://lowendbox.com, https://lowendspirit.com/categories/offers, https://www.nodeseek.com
+   Software & games: https://www.gamerpower.com, https://www.indiegamebundles.com/category/free/, https://www.appinn.com
+   General: https://www.ozbargain.com.au/freebies, https://www.hotukdeals.com/tag/freebies, https://slickdeals.net, https://new.xianbao.fun, https://linux.do/c/welfare/36
 4. Verify on the official page: still on, deadline, regions, conditions, and which kind: truly free / free trial / needs deposit / needs volume / needs invite / paid discount. Write "not stated" if the page doesn't say; mark "unverified" if there is no official source.
 5. Same official link ignoring tracking parameters, or same vendor and name = one deal.
 6. Claim only what is verified, truly free and needs no card, KYC or wallet. Use accounts I signed in to myself, one claim per offer; check the domain first. For ordinary sign-up fields use my Google account details; ask me once for anything missing and remember it. Get email codes from my Gmail.

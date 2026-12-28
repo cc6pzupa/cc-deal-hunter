@@ -8,21 +8,26 @@ Search in the language of the source: Chinese communities with Chinese keywords,
 
 ## Start here: free feeds / 先读这些免费来源
 
-`python3 scripts/feeds.py --preset all` reads them all at once (or `ai`, `bank`, `vps`, `software`). No login or subscription. Skip any that is empty or shows an error; tell the user only if every one fails.
-一次全读：`python3 scripts/feeds.py --preset all`，也可以只读 `ai`、`bank`、`vps`、`software`。不用登录或订阅。空的或报错的跳过，全部失败才告诉用户。
+`python3 scripts/feeds.py --preset all --new` reads them all at once and returns only items it hasn't returned before (first run: everything). Use `ai`, `bank`, `crypto`, `vps`, `software` or `general` for one category; drop `--new` to see everything again. No login or subscription. Skip any that is empty or shows an error; tell the user only if every one fails.
+一次全读，而且只给以前没给过的（第一次给全部）。只看一类就把 `all` 换成类别名；去掉 `--new` 可以重看全部。不用登录或订阅。空的或报错的跳过，全部失败才告诉用户。
 
-| Source 来源 | What 内容 | Read on 2026-12-28 当天实测 |
-|---|---|---|
-| Rhinoloot https://rhinoloot.pages.dev/feed.xml | AI credits, APIs, contests, in Chinese / AI 额度、API、比赛，中文 | OK. **Non-commercial use only**; fetch only this address, without parameters / **禁止商业使用**；只读这个地址，不带参数 |
-| aicredits.tech https://aicredits.tech/api/extension-deals | AI credits and promo codes / AI 额度和优惠码 | OK (JSON) |
-| Doctor of Credit https://www.doctorofcredit.com/category/bank-account-bonuses/feed/ | US bank bonuses / 美国银行开户奖金 | OK |
-| LowEndBox https://lowendbox.com/feed/ | VPS offers, mixed with articles / VPS 优惠，夹杂文章 | OK |
-| NodeSeek https://rss.nodeseek.com/ | VPS forum, mostly chat; the preset keeps only deal keywords / 论坛，闲聊多，已按关键词过滤 | OK |
-| GamerPower https://www.gamerpower.com/rss/giveaways | Free games / 免费游戏 | OK. Credit GamerPower with a link if you show its data / 展示时要注明并链接 GamerPower |
-| cc羊毛减 https://wool.eshop.us.ci/rss.xml | Deals from X / X 上的羊毛 | **Empty / 是空的** |
+| Category 类别 | Sources 来源 (all read on 2026-12-28 / 当天都实测过) |
+|---|---|
+| `ai` | [Rhinoloot](https://rhinoloot.pages.dev/feed.xml) (Chinese 中文; **non-commercial use only 禁止商用**, fetch only this address), [aicredits.tech](https://aicredits.tech/api/extension-deals), Hacker News "free credits" and "free tier" via [hnrss](https://hnrss.org) (sometimes down 偶尔打不开) |
+| `bank` | US 美国: [Doctor of Credit](https://www.doctorofcredit.com) bank and card feeds, [Frequent Miler](https://frequentmiler.com/feed/) · UK 英国: [Head for Points](https://www.headforpoints.com/feed/) · SG 新加坡: [MileLion](https://milelion.com/feed/) · AU 澳洲: [OzBargain bank accounts](https://www.ozbargain.com.au/tag/bank-account/feed) |
+| `crypto` | [airdrops.io](https://airdrops.io/feed/) (few posts 更新少) |
+| `vps` | [LowEndBox](https://lowendbox.com/feed/), [LowEndSpirit offers](https://lowendspirit.com/categories/offers/feed.rss), [NodeSeek](https://rss.nodeseek.com/) |
+| `software` | [GamerPower](https://www.gamerpower.com/rss/giveaways) (credit it with a link 展示要注明并链接), [Indie Game Bundles](https://www.indiegamebundles.com/category/free/feed/), [小众软件](https://www.appinn.com/feed/), [IT之家](https://www.ithome.com/rss/) |
+| `general` | [OzBargain freebies](https://www.ozbargain.com.au/freebies/feed) AU, [hotukdeals freebies](https://www.hotukdeals.com/rss/tag/freebies) UK, [Slickdeals](https://slickdeals.net) US, [RedFlagDeals](https://forums.redflagdeals.com/feed/forum/9) CA, [线报酷](https://new.xianbao.fun/feed.php) CN (only the last few minutes 只有最近几分钟) |
+| only with `all` | [cc羊毛减](https://wool.eshop.us.ci/rss.xml) — **empty / 是空的** |
 
-No working free feed was found for crypto, crypto cards, or banks outside the US: search for those. linux.do refuses scripts; open it in the browser.
-Crypto、U卡、美国以外的银行没找到能用的免费源，靠搜索。linux.do 拒绝脚本访问，用浏览器打开。
+Chatty sources are filtered by keyword, so some noise gets through and an occasional deal is missed. / 闲聊多的来源按关键词过滤，会混进无关内容，偶尔也会漏。
+
+Open these in the browser instead; their rules or servers refuse scripts / 这些不让脚本读，用浏览器打开：
+- Crypto: [Binance airdrops 币安空投](https://www.binance.com/en/support/announcement/list/128), [Binance activities 币安活动](https://www.binance.com/en/support/announcement/list/93), [OKX announcements](https://www.okx.com/help/category/announcements)
+- [linux.do 福利羊毛](https://linux.do/c/welfare/36)
+
+No feed was found for crypto cards or Hong Kong banks: search for those. / U卡、香港银行没找到，靠搜索。
 
 These are leads: always verify on the official page. / 这些只是线索，仍要回官方页核对。
 

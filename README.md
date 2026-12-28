@@ -79,7 +79,7 @@ tests/                      脚本的冒烟测试：python3 -m unittest discover
 
 ## 数据源
 
-每轮先读一组免费、免登录的来源：[Rhinoloot](https://rhinoloot.pages.dev)、[aicredits.tech](https://aicredits.tech)（AI）、[Doctor of Credit](https://www.doctorofcredit.com)（美国银行）、[LowEndBox](https://lowendbox.com)、[NodeSeek](https://www.nodeseek.com)（VPS）、[GamerPower](https://www.gamerpower.com)（游戏），再上网搜官方公告和社区。每条都回官方页核对。详见 [`sources.md`](skills/deal-hunter/references/sources.md)。
+每轮先读 20 多个免费、免登录的来源，覆盖 AI、银行（美国、英国、新加坡、澳洲）、Crypto、VPS、软件游戏和综合优惠，再上网搜官方公告和社区。每条都回官方页核对。完整清单见 [`sources.md`](skills/deal-hunter/references/sources.md)。
 
 ## 许可
 
@@ -143,7 +143,7 @@ Local agents claim through your own browser (Claude in Chrome and similar extens
 
 ### Data sources
 
-Every run starts with free, no-login sources: [Rhinoloot](https://rhinoloot.pages.dev) and [aicredits.tech](https://aicredits.tech) (AI), [Doctor of Credit](https://www.doctorofcredit.com) (US banks), [LowEndBox](https://lowendbox.com) and [NodeSeek](https://www.nodeseek.com) (VPS), [GamerPower](https://www.gamerpower.com) (games), then searches official announcements and communities. Every lead is verified on the official page. See [`sources.md`](skills/deal-hunter/references/sources.md).
+Every run starts with 20+ free, no-login sources covering AI, banks (US, UK, Singapore, Australia), crypto, VPS, software and games, and general freebies, then searches official announcements and communities. Every lead is verified on the official page. Full list: [`sources.md`](skills/deal-hunter/references/sources.md).
 
 ### License
 

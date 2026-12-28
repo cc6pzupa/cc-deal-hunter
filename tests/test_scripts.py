@@ -150,6 +150,20 @@ class JsonFeed(unittest.TestCase):
             self.assertIn("error", res[bad])
 
 
+class NewOnly(unittest.TestCase):
+    def test_new_returns_each_item_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d, "x.json")
+            env = {**os.environ, "DEAL_HUNTER_HOME": d}
+
+            def run(*urls):
+                f.write_text(json.dumps({"items": [{"title": u, "url": u} for u in urls]}))
+                p = subprocess.run([sys.executable, str(SCRIPTS / "feeds.py"), f.as_uri(), "--new"], capture_output=True, text=True, env=env)
+                return [o["url"] for o in json.loads(p.stdout)[f.as_uri()]]
+            self.assertEqual(run("https://a/1"), ["https://a/1"])
+            self.assertEqual(run("https://a/1", "https://a/2"), ["https://a/2"])
+
+
 class Spaces(unittest.TestCase):
     ROOT = SCRIPTS.parents[2]
 

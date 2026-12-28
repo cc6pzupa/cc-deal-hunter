@@ -1,28 +1,50 @@
 #!/usr/bin/env python3
 """Read RSS / Atom feeds as JSON / 读 RSS、Atom 源. Stdlib only.
 
-  feeds.py --preset all|ai|bank|vps|software    built-in free sources, no login / 内置免费来源，不用登录
+  feeds.py --preset all|ai|bank|crypto|vps|software|general    built-in free sources, no login; add --new for unseen items only / 内置免费来源；加 --new 只看新的
   feeds.py URL [URL ...] [--limit 20] [--days 7] [--grep "free|credit|免费"]
 """
 import argparse
 import datetime as dt
 import email.utils
 import json
+import os
 import re
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 
 UA = "deal-hunter-skill/1.0"
-# Free, no login, read successfully on 2026-12-28 / 免费、免登录，2026-12-28 实测能读: (category, url, keyword filter)
+# Free, no login, read successfully on 2026-12-28 / 免费、免登录，2026-12-28 实测能读
+# (category, url, keyword filter, days to look back or None for --days)
+CN = r"免费|白嫖|限免|0元|零元|送|领|红包|立减|优惠|促销|首月|会员|额度|开户|空投|羊毛"
+FREE = r"\bfree\b|giveaway|bonus|credit|trial|\$0|lifetime|100% off"
+BANK = r"bonus|sign.?up|welcome|cashback|cash back|miles|points|offer|free|apply"
 PRESETS = [
-    ("ai", "https://rhinoloot.pages.dev/feed.xml", None),  # non-commercial use only; no query string (robots.txt) / 禁止商用，不带参数
-    ("ai", "https://aicredits.tech/api/extension-deals", None),
-    ("bank", "https://www.doctorofcredit.com/category/bank-account-bonuses/feed/", None),
-    ("vps", "https://lowendbox.com/feed/", None),
-    ("vps", "https://rss.nodeseek.com/", r"免费|白嫖|优惠|促销|首月|抽奖|送|free"),
-    ("software", "https://www.gamerpower.com/rss/giveaways", None),
-    ("all", "https://wool.eshop.us.ci/rss.xml", None),  # was empty on 2026-12-28 / 当天为空
+    ("ai", "https://rhinoloot.pages.dev/feed.xml", None, 60),  # non-commercial use only; no query string (robots.txt) / 禁止商用，不带参数
+    ("ai", "https://aicredits.tech/api/extension-deals", None, 0),  # a directory, not news / 是目录，不按时间过滤
+    ("ai", "https://hnrss.org/newest?q=%22free+credits%22", None, 30),
+    ("ai", "https://hnrss.org/newest?q=%22free+tier%22", None, 30),
+    ("bank", "https://www.doctorofcredit.com/category/bank-account-bonuses/feed/", None, 14),  # US
+    ("bank", "https://www.doctorofcredit.com/category/credit-cards/feed/", None, 14),  # US
+    ("bank", "https://frequentmiler.com/feed/", BANK, None),  # US
+    ("bank", "https://www.headforpoints.com/feed/", BANK, None),  # UK
+    ("bank", "https://milelion.com/feed/", BANK, 14),  # Singapore
+    ("bank", "https://www.ozbargain.com.au/tag/bank-account/feed", None, 30),  # Australia
+    ("crypto", "https://airdrops.io/feed/", None, 30),
+    ("vps", "https://lowendbox.com/feed/", None, None),
+    ("vps", "https://lowendspirit.com/categories/offers/feed.rss", None, 30),
+    ("vps", "https://rss.nodeseek.com/", CN + "|" + FREE, None),
+    ("software", "https://www.gamerpower.com/rss/giveaways", None, None),
+    ("software", "https://www.indiegamebundles.com/category/free/feed/", None, None),
+    ("software", "https://www.appinn.com/feed/", CN, 14),
+    ("software", "https://www.ithome.com/rss/", r"限免|喜加一|免费领|免费送|白嫖|赠送", None),
+    ("general", "https://www.ozbargain.com.au/freebies/feed", None, None),
+    ("general", "https://www.hotukdeals.com/rss/tag/freebies", None, None),
+    ("general", "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1", FREE, None),
+    ("general", "https://forums.redflagdeals.com/feed/forum/9", FREE, None),  # Canada
+    ("general", "https://new.xianbao.fun/feed.php", CN, None),  # China, only the latest few minutes / 国内线报，只有最近几分钟的
+    ("all", "https://wool.eshop.us.ci/rss.xml", None, None),  # was empty on 2026-12-28 / 当天为空
 ]
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -46,7 +68,7 @@ def strip(s):
 
 def read(url, limit, since, pat=None):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, */*"})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=15) as r:
         raw = r.read()
     out = []
     if raw.lstrip()[:1] == b"{":  # JSON list of deals (aicredits.tech) / JSON 格式的优惠列表
@@ -85,27 +107,51 @@ def read(url, limit, since, pat=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("urls", nargs="*")
-    ap.add_argument("--preset", choices=["all"] + sorted({c for c, _, _ in PRESETS} - {"all"}), help="built-in free sources / 内置免费来源")
-    ap.add_argument("--limit", type=int, default=20)
+    ap.add_argument("--preset", choices=["all"] + sorted({c for c, *_ in PRESETS} - {"all"}), help="built-in free sources / 内置免费来源")
+    ap.add_argument("--limit", type=int, help="per source; default 20, or 100 with --preset / 每个来源最多几条")
     ap.add_argument("--days", type=float, default=7)
     ap.add_argument("--grep", help="keep only items whose title/summary match this regex (case-insensitive) / 只保留匹配的条目")
+    ap.add_argument("--new", action="store_true", help="skip items returned by earlier --new runs / 跳过以前给过的")
     a = ap.parse_args()
     pat = re.compile(a.grep, re.I) if a.grep else None
-    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=a.days) if a.days else None
-    jobs = [(u, pat) for u in a.urls]
+    a.limit = a.limit or (100 if a.preset else 20)
+    jobs = [(u, pat, a.days) for u in a.urls]
     if a.preset:
-        jobs += [(u, pat or (re.compile(g, re.I) if g else None)) for c, u, g in PRESETS if a.preset == "all" or c in (a.preset, "all")]
+        jobs += [(u, pat or (re.compile(g, re.I) if g else None), a.days if n is None else n) for c, u, g, n in PRESETS if a.preset == "all" or c in (a.preset, "all")]
     if not jobs:
         ap.error("give a URL or --preset / 给一个网址或 --preset")
 
     def one(job):
+        since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=job[2]) if job[2] else None
         try:
             return read(job[0], a.limit, since, job[1])
         except Exception as e:  # one bad feed must not break the others / 一个源坏了不影响其他源
             return {"error": f"{type(e).__name__}: {e}"}
-    with ThreadPoolExecutor(8) as ex:
-        res = dict(zip([u for u, _ in jobs], ex.map(one, jobs)))
-    print(json.dumps(res, ensure_ascii=False, indent=1))
+    with ThreadPoolExecutor(12) as ex:
+        res = dict(zip([u for u, *_ in jobs], ex.map(one, jobs)))
+    if a.new:  # only links not returned by an earlier --new run / 只给以前没给过的
+        home = os.path.expanduser(os.environ.get("DEAL_HUNTER_HOME", "~/.deal-hunter"))
+        path = os.path.join(home, "feeds_seen.json")
+        try:
+            with open(path, encoding="utf-8") as f:
+                seen = json.load(f)
+        except (FileNotFoundError, ValueError):
+            seen = {}
+        today = dt.date.today().isoformat()
+        for u, items in res.items():
+            if isinstance(items, list):
+                res[u] = [o for o in items if o["url"] not in seen]
+                seen.update({o["url"]: today for o in items})
+        cut = (dt.date.today() - dt.timedelta(days=120)).isoformat()  # forget links gone for 120 days / 120 天没出现就忘掉
+        os.makedirs(home, mode=0o700, exist_ok=True)
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            json.dump({k: v for k, v in seen.items() if v >= cut}, f, ensure_ascii=False)
+        os.replace(path + ".tmp", path)
+    if a.preset:  # keep it short for the agent; the page itself has the rest / 摘要截短，细节看原页
+        for items in res.values():
+            for o in items if isinstance(items, list) else []:
+                o["summary"] = o["summary"][:160]
+    print(json.dumps(res, ensure_ascii=False, indent=None if a.preset else 1))
 
 
 if __name__ == "__main__":

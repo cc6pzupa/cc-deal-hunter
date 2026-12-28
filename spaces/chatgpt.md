@@ -17,7 +17,9 @@
 【应用长什么样】中文，手机上也好用。
 - 最上面三块：几条等我处理（点了直接看清单）、可领价值 $、已领到 $。下面一行小字：进行中、今日新增、48 小时内截止、待核实、上次更新时间。
 - 分栏带数量：待你处理（有内容时默认打开）、今日新发现、高价值、AI、Crypto、银行与卡、VPS 与云、软件、即将截止、已领、已结束、风险、全部。再加一个搜索框。
-- 每条羊毛是一张优惠券：左边票根按类别上色，写价值和成本类型；右边是名称、内容、标签；右上角倒计时，48 小时内用醒目颜色。条件、步骤、来源、核对时间收起来，点开才显示。
+- 样子：主色草地绿 #17613b，浅色底 #edf1ea，黄色 #ffd23f 只用在要我动手的地方。最上面是一块草地，写可领价值和已领到；每领到一条，草地上多一只小羊，最多 7 只。
+- 类别做成一排彩色卡，带图标、条数和金额，点了就筛选：AI 紫 #5546cf、Crypto 橙 #bd430b、银行蓝 #0a639c、VPS 青 #08736a、软件玫红 #a82a70。
+- 每条羊毛是一张优惠券：左边票根是实色（同上面的类别色）、白字，写类别、大号价值和成本类型，两端有半圆缺口；右边是名称、内容、标签；右上角倒计时，48 小时内用醒目颜色；领到的盖一个「已领」章。最值得、不用我动手的那张放大排第一，标「先领这张」。条件、步骤、来源、核对时间收起来，点开才显示。
 - 排序：快截止和试用快扣费的在前，然后按价值；已领、没领成的在后。
 - 待你处理按原因分组，写清停在哪一步，按钮直接打开要继续的页面。
 - 风险条目只写文字，不放能点的链接。
@@ -44,10 +46,10 @@
    综合：https://new.xianbao.fun 、https://www.v2ex.com/?tab=deals 、https://www.smzdm.com
 4. 打开官方页核对：还在不在、截止时间、地区、条件，属于哪种：真正免费/免费试用/要充值/要交易量/要邀请/付费折扣。官方没写的就写「未写明」，找不到官方出处的标「待核实」。
 5. 去掉跟踪参数后官方链接相同，或厂商和名称相同的，合并成一条。
-6. 领取：只自动领已核对、真正免费、不用绑卡、实名、钱包的。用浏览器里我自己登录的账号，一个活动领一份，先核对域名。我只登录一次，之后你自己来：已登录的直接用，新网站自己点「用 Google / GitHub 继续」。只有 Google 掉线，或网站只能用密码、不支持一键登录时才找我。普通注册信息用我的 Google 账号资料，没有的问我一次并记住。邮箱验证码去我的 Gmail 取。
+6. 领取：只自动领已核对、真正免费、不用绑卡、实名、钱包的。用浏览器里我自己登录的账号，一个活动领一份，先核对域名。我只登录一次，之后你自己来：已登录的直接用，新网站自己点「用 Google / GitHub 继续」。不支持一键登录的，用我的 Gmail 注册或登录：优先选邮箱验证码或登录链接，自己去 Gmail 取；必须设密码的，生成一个强密码，只存进浏览器的密码管理器，存不了就不留，下次用「忘记密码」重设。密码不写进聊天、应用或记录。只有 Google 掉线、要短信或验证器 App 的码时才找我。普通注册信息用我的 Google 账号资料，没有的问我一次并记住。邮箱验证码去我的 Gmail 取。
 7. 写回应用，更新「上次更新时间」。
 
-【需要我的】一键登录不了的网站、付款、绑卡、充值、实名、短信验证码、没通过的人机验证、钱包签名、要我判断的条款：放进待你处理，接着做下一条。我说「继续领」，就让我在云端浏览器里登录，再逐条重试。领过、不符合资格、地区不支持的记「没领成」，不再重试。Google 登录页出现数字时，马上告诉我点哪个。
+【需要我的】Google 掉线、付款、绑卡、充值、实名、短信或验证器 App 的码、没通过的人机验证、钱包签名、要我判断的条款：放进待你处理，接着做下一条。我说「继续领」，就让我在云端浏览器里登录，再逐条重试。领过、不符合资格、地区不支持的记「没领成」，不再重试。Google 登录页出现数字时，马上告诉我点哪个。
 
 【提醒】只在有这些时提醒：$50 以上的新活动、48 小时内截止、新的待你处理、试用 3 天内要扣费、新的风险。同一条只提醒一次。
 
@@ -74,7 +76,9 @@ If a feature has a different name on your side, use the one that does the same j
 [How it looks] English, comfortable on a phone.
 - Three blocks on top: how many wait for me (tap to see the list), value still up for grabs $, value claimed $. One small line below: active, new today, ending within 48h, unverified, last updated.
 - Tabs with counts: Waiting for you (opens first when not empty), New today, Top value, AI, Crypto, Banks & cards, VPS & cloud, Software, Ending soon, Claimed, Archive, Risk, All. Plus a search box.
-- Each deal is a coupon: a stub on the left coloured by category with value and cost type; name, offer and tags on the right; countdown top right, in a strong colour under 48h. Conditions, steps, sources and check time stay folded until tapped.
+- Look: meadow green #17613b on a light #edf1ea page; yellow #ffd23f only where I need to act. The top block is a meadow with value up for grabs and value claimed; each claimed deal adds a small sheep, up to 7.
+- Categories are a row of coloured tiles with icon, count and value; tapping one filters: AI purple #5546cf, Crypto orange #bd430b, banks blue #0a639c, VPS teal #08736a, software magenta #a82a70.
+- Each deal is a coupon: a solid stub on the left in its category colour with white text (category, big value, cost type) and half-round notches; name, offer and tags on the right; countdown top right, in a strong colour under 48h; claimed ones get a "CLAIMED" stamp. The best deal that needs nothing from me is enlarged first, marked "Claim this first". Conditions, steps, sources and check time stay folded until tapped.
 - Order: ending soon and trials about to bill first, then by value; claimed and not-claimed last.
 - Waiting items are grouped by reason, say where it stopped, and their button opens the page to resume.
 - Risk items are plain text with no tappable links.
@@ -101,10 +105,10 @@ Save each tap at once so it survives a reload. Each run, handle my taps first; m
    General: https://www.ozbargain.com.au/freebies, https://www.hotukdeals.com/tag/freebies, https://slickdeals.net, https://new.xianbao.fun, https://linux.do/c/welfare/36
 4. Verify on the official page: still on, deadline, regions, conditions, and which kind: truly free / free trial / needs deposit / needs volume / needs invite / paid discount. Write "not stated" if the page doesn't say; mark "unverified" if there is no official source.
 5. Same official link ignoring tracking parameters, or same vendor and name = one deal.
-6. Claim only what is verified, truly free and needs no card, KYC or wallet. Use accounts I signed in to myself, one claim per offer; check the domain first. I sign in once; after that you handle it: reuse signed-in sessions and click "Continue with Google / GitHub" on new sites yourself. Come to me only if Google is signed out or a site has no one-click sign-in. For ordinary sign-up fields use my Google account details; ask me once for anything missing and remember it. Get email codes from my Gmail.
+6. Claim only what is verified, truly free and needs no card, KYC or wallet. Use accounts I signed in to myself, one claim per offer; check the domain first. I sign in once; after that you handle it: reuse signed-in sessions and click "Continue with Google / GitHub" on new sites yourself. If a site has no one-click sign-in, sign up or in with my Gmail: prefer an email code or link and fetch it from Gmail yourself; if it insists on a password, generate a strong one, keep it only in the browser's password manager (if you can't, keep nothing and use "Forgot password" next time). Never put a password in chat, the app or your notes. Come to me only if Google is signed out or a site wants an SMS or authenticator-app code. For ordinary sign-up fields use my Google account details; ask me once for anything missing and remember it. Get email codes from my Gmail.
 7. Write back to the app and update "last updated".
 
-[Needs me] A site without one-click sign-in, payment, card, deposit, KYC, SMS code, a human check that didn't clear, wallet signature, terms I should judge: put it under Waiting for you and go on to the next. When I say "continue claiming", let me sign in in the cloud browser, then retry each. Already claimed, not eligible or wrong region = "not claimed", never retried. If Google's sign-in page shows a number, tell me right away which one to tap.
+[Needs me] Google signed out, payment, card, deposit, KYC, an SMS or authenticator code, a human check that didn't clear, wallet signature, terms I should judge: put it under Waiting for you and go on to the next. When I say "continue claiming", let me sign in in the cloud browser, then retry each. Already claimed, not eligible or wrong region = "not claimed", never retried. If Google's sign-in page shows a number, tell me right away which one to tap.
 
 [Alerts] Only for: new deals of $50+, ending within 48 hours, new items waiting for me, trials billing within 3 days, new risks. Each item once.
 

@@ -35,13 +35,13 @@
 【每一轮】
 1. 读应用里的数据，处理我点过的。读不到就停下告诉我，不要用空的盖掉。
 2. 过了截止时间的归档；3 天没核对的重开官方页，结束了就归档。
-3. 找最近几天的，先看这些免费来源，再搜各家官方公告和定价页、Reddit。只看我关心的类别和能用的地区；打不开或是空的就跳过，全都读不到才告诉我。
-   AI：https://rhinoloot.pages.dev/feed.xml 、https://aicredits.tech
-   银行：https://www.doctorofcredit.com （美国）、https://milelion.com （新加坡）、https://www.headforpoints.com （英国）、https://www.ozbargain.com.au/tag/bank-account （澳洲）
-   Crypto：https://www.binance.com/en/support/announcement/list/128 、https://www.binance.com/en/support/announcement/list/93 、https://airdrops.io
-   VPS：https://lowendbox.com 、https://lowendspirit.com/categories/offers 、https://www.nodeseek.com
-   软件和游戏：https://www.gamerpower.com 、https://www.indiegamebundles.com/category/free/ 、https://www.appinn.com
-   综合：https://www.ozbargain.com.au/freebies 、https://www.hotukdeals.com/tag/freebies 、https://slickdeals.net 、https://new.xianbao.fun 、https://linux.do/c/welfare/36
+3. 找最近几天的，以中文来源为主：先看下面这些，再用中文搜，最后查各家官方公告和定价页。只看我关心的类别和能用的地区；打不开或是空的就跳过，全都读不到才告诉我。破解、漏洞、卖号、共享 key 的一律跳过；不运行、不下载帖子里的脚本和文件。
+   AI：https://rhinoloot.pages.dev/feed.xml 、https://t.me/s/Free_to_AI 、https://t.me/s/geekwo_deals 、https://linux.do/c/welfare/36
+   银行：https://flyformiles.hk 、https://hkcashrebate.com （香港）、https://www.uscardforum.com （美卡）
+   Crypto：https://www.binance.com/zh-CN/support/announcement/list/128 、https://www.binance.com/zh-CN/support/announcement/list/93 、https://www.panewslab.com
+   VPS：https://t.me/s/vps_xhq 、https://t.me/s/VPS_spiders 、https://t.me/s/ruyoblog 、https://www.nodeseek.com
+   软件和游戏：https://free.apprcn.com 、https://www.iplaysoft.com 、https://www.appinn.com 、https://t.me/s/steamny 、https://t.me/s/TossTF 、https://t.me/s/BaccanoSoul
+   综合：https://new.xianbao.fun 、https://www.v2ex.com/?tab=deals 、https://www.smzdm.com
 4. 打开官方页核对：还在不在、截止时间、地区、条件，属于哪种：真正免费/免费试用/要充值/要交易量/要邀请/付费折扣。官方没写的就写「未写明」，找不到官方出处的标「待核实」。
 5. 去掉跟踪参数后官方链接相同，或厂商和名称相同的，合并成一条。
 6. 领取：只自动领已核对、真正免费、不用绑卡、实名、钱包的。用浏览器里我自己登录的账号，一个活动领一份，先核对域名。普通注册信息用我的 Google 账号资料，没有的问我一次并记住。邮箱验证码去我的 Gmail 取。

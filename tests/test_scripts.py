@@ -164,6 +164,19 @@ class NewOnly(unittest.TestCase):
             self.assertEqual(run("https://a/1", "https://a/2"), ["https://a/2"])
 
 
+class Telegram(unittest.TestCase):
+    def test_posts_and_drop_rule(self):
+        sys.path.insert(0, str(SCRIPTS))
+        import feeds
+        page = ('<div class="m" data-post="ch/7"><div class="tgme_widget_message_text js" dir="auto">免费 &amp; 1 年<br/>'
+                '<a href="https://x.com/a?b=1&amp;c=2">go</a></div><time datetime="2026-12-28T00:00:00+00:00" class="time">'
+                '<div class="m" data-post="ch/8">photo only</div>')
+        got = feeds.telegram(page)
+        self.assertEqual([(o["url"], o["title"], o["links"]) for o in got], [("https://t.me/ch/7", "免费 & 1 年 go", ["https://x.com/a?b=1&c=2"])])
+        self.assertTrue(feeds.DROP.search("谷歌又出现漏洞") and feeds.DROP.search("生图key分享"))
+        self.assertFalse(feeds.DROP.search("Epic 喜加一 免费领取"))
+
+
 class Spaces(unittest.TestCase):
     ROOT = SCRIPTS.parents[2]
 

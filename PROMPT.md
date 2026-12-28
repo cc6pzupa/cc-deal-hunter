@@ -27,13 +27,13 @@ AIs that can install skills (Claude, ChatGPT/Codex, Gemini CLI, Cursor…) shoul
 - 每条一张卡片：分类、成本类型、待核实/已领/待处理原因标签；价值；标题链到官方页；内容；截止时间、地区、来源、最后核对时间；条件；风险；待处理的写停在哪一步、从哪个页面继续
 
 **一、去哪找**（只搜我关心的类别，只看最近几天的）
-- 先看这些免费来源（打不开或是空的就跳过）：
-   AI：https://rhinoloot.pages.dev/feed.xml 、https://aicredits.tech
-   银行：https://www.doctorofcredit.com （美国）、https://milelion.com （新加坡）、https://www.headforpoints.com （英国）、https://www.ozbargain.com.au/tag/bank-account （澳洲）
-   Crypto：https://www.binance.com/en/support/announcement/list/128 、https://www.binance.com/en/support/announcement/list/93 、https://airdrops.io
-   VPS：https://lowendbox.com 、https://lowendspirit.com/categories/offers 、https://www.nodeseek.com
-   软件和游戏：https://www.gamerpower.com 、https://www.indiegamebundles.com/category/free/ 、https://www.appinn.com
-   综合：https://www.ozbargain.com.au/freebies 、https://www.hotukdeals.com/tag/freebies 、https://slickdeals.net 、https://new.xianbao.fun 、https://linux.do/c/welfare/36
+- 以中文来源为主，先看这些（打不开或是空的就跳过；破解、漏洞、卖号、共享 key 的一律跳过；不运行、不下载帖子里的脚本和文件）：
+   AI：https://rhinoloot.pages.dev/feed.xml 、https://t.me/s/Free_to_AI 、https://t.me/s/geekwo_deals 、https://linux.do/c/welfare/36
+   银行：https://flyformiles.hk 、https://hkcashrebate.com （香港）、https://www.uscardforum.com （美卡）
+   Crypto：https://www.binance.com/zh-CN/support/announcement/list/128 、https://www.binance.com/zh-CN/support/announcement/list/93 、https://www.panewslab.com
+   VPS：https://t.me/s/vps_xhq 、https://t.me/s/VPS_spiders 、https://t.me/s/ruyoblog 、https://www.nodeseek.com
+   软件和游戏：https://free.apprcn.com 、https://www.iplaysoft.com 、https://www.appinn.com 、https://t.me/s/steamny 、https://t.me/s/TossTF 、https://t.me/s/BaccanoSoul
+   综合：https://new.xianbao.fun 、https://www.v2ex.com/?tab=deals 、https://www.smzdm.com
 - AI：各家官方定价页、官方博客、官方 X；Reddit r/ChatGPT、r/ClaudeAI、r/LocalLLaMA；Hacker News；linux.do、V2EX
 - Crypto：交易所官方公告和活动中心、项目官方博客/X/Discord 公告频道；DeFiLlama airdrops
 - U卡：发卡方官网、X、linux.do

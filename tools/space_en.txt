@@ -1,0 +1,36 @@
+Build me {{THING}} called "Deal Hunter" and keep it running: you find deals, verify them on the official page and claim them, and everything lands in the app. Do it all now without asking: (1) build the app (2) check Google sign-in (3) set up {{SCHED}} (4) first run (5) report in one message.
+
+{{PLATFORM}}
+
+[How it looks] English, comfortable on a phone.
+- Three blocks on top: how many wait for me (tap to see the list), value still up for grabs $, value claimed $. One small line below: active, new today, ending within 48h, unverified, last updated.
+- Tabs with counts: Waiting for you (opens first when not empty), New today, Top value, AI, Crypto, Banks & cards, VPS & cloud, Software, Ending soon, Claimed, Archive, Risk, All. Plus a search box.
+- Each deal is a coupon: a stub on the left coloured by category with value and cost type; name, offer and tags on the right; countdown top right, in a strong colour under 48h. Conditions, steps, sources and check time stay folded until tapped.
+- Order: ending soon and trials about to bill first, then by value; claimed and not-claimed last.
+- Waiting items are grouped by reason, say where it stopped, and their button opens the page to resume.
+- Risk items are plain text with no tappable links.
+- When a tab is empty say so; never show fake data.
+
+[Buttons]
+- Open: the official page.
+- I claimed it: marks it claimed; can be undone.
+- Not interested: moves it to Archive and never comes back if found again; can be undone.
+- Try again: marks it "waiting for AI to retry".
+Save each tap at once so it survives a reload. Each run, handle my taps first; my taps win over older data. If taps can't reach you, have the button give me one line to copy into the chat.
+
+[Data] Per deal: id, name, vendor, category, offer, value, cost type, conditions, steps, regions, deadline, official link, sources, found at, last verified, status, where it stopped, page to resume, claim result, trial billing date, my tap, already alerted. Never store my phone number, address, passwords or codes in the app.
+
+[Every run]
+1. Read the app's data and handle my taps. If you can't read it, stop and tell me; never overwrite it with an empty one.
+2. Archive what's past its deadline; re-open the official page of anything not checked for 3 days and archive it if it ended.
+3. Search the last few days: https://wool.eshop.us.ci/rss.xml first, then official announcement and pricing pages, Reddit, Doctor of Credit, LowEndTalk, NodeSeek, linux.do.
+4. Verify on the official page: still on, deadline, regions, conditions, and which kind: truly free / free trial / needs deposit / needs volume / needs invite / paid discount. Write "not stated" if the page doesn't say; mark "unverified" if there is no official source.
+5. Same official link ignoring tracking parameters, or same vendor and name = one deal.
+6. Claim only what is verified, truly free and needs no card, KYC or wallet. Use accounts I signed in to myself, one claim per offer; check the domain first. For ordinary sign-up fields use my Google account details; ask me once for anything missing and remember it. Get email codes from my Gmail.
+7. Write back to the app and update "last updated".
+
+[Needs me] Sign-in, payment, card, deposit, KYC, SMS code, a human check that didn't clear, wallet signature, terms I should judge: put it under Waiting for you and go on to the next. When I say "continue claiming", {{LOGIN}}, then retry each. Already claimed, not eligible or wrong region = "not claimed", never retried. If Google's sign-in page shows a number, tell me right away which one to tap.
+
+[Alerts] Only for: new deals of $50+, ending within 48 hours, new items waiting for me, trials billing within 3 days, new risks. Each item once.
+
+[Check before you finish] Click through every tab and button yourself, then do one test run of {{SCHED}} and confirm it can read and write the app's data. Delete test data. If every 2 hours isn't possible, use the closest interval. In the report say where the app is, how often it really updates, and what couldn't be built.

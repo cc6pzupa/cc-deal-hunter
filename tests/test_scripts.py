@@ -138,15 +138,21 @@ class Feeds(unittest.TestCase):
             self.assertEqual([o["url"] for o in res[f2.as_uri()]], ["https://b/1"])
 
 
-class SpaceDoc(unittest.TestCase):
-    def test_blocks_are_complete_and_short(self):
-        """Both language blocks exist, stay paste-able, and name every platform and button."""
-        text = (SCRIPTS.parents[2] / "SPACE.md").read_text(encoding="utf-8")
-        for lang, buttons in (("zh", ("我已领", "不要了", "继续领")), ("en", ("I claimed it", "Not interested", "Try again"))):
-            block = text.split(f"<!-- block:{lang} -->")[1].split("<!-- /block -->")[0]
-            self.assertLess(len(block), 8000, lang)
-            for word in ("Muse", "ChatGPT", "Claude", "Manus", *buttons):
-                self.assertIn(word, block)
+class Spaces(unittest.TestCase):
+    ROOT = SCRIPTS.parents[2]
+
+    def test_generated_pages(self):
+        """Per-AI pages are up to date, fully filled in, and short enough to paste."""
+        p = subprocess.run([sys.executable, str(self.ROOT / "tools" / "build_spaces.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        pages = list((self.ROOT / "spaces").glob("*.md"))
+        self.assertGreaterEqual(len(pages), 10)
+        for page in pages:
+            blocks = page.read_text(encoding="utf-8").split("```")[1::2]
+            self.assertEqual(len(blocks), 2, page.name)
+            for b in blocks:
+                self.assertNotIn("{{", b, page.name)
+                self.assertLess(len(b), 8000, page.name)
 
 
 if __name__ == "__main__":

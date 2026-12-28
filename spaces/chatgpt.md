@@ -44,10 +44,10 @@
    综合：https://new.xianbao.fun 、https://www.v2ex.com/?tab=deals 、https://www.smzdm.com
 4. 打开官方页核对：还在不在、截止时间、地区、条件，属于哪种：真正免费/免费试用/要充值/要交易量/要邀请/付费折扣。官方没写的就写「未写明」，找不到官方出处的标「待核实」。
 5. 去掉跟踪参数后官方链接相同，或厂商和名称相同的，合并成一条。
-6. 领取：只自动领已核对、真正免费、不用绑卡、实名、钱包的。用浏览器里我自己登录的账号，一个活动领一份，先核对域名。普通注册信息用我的 Google 账号资料，没有的问我一次并记住。邮箱验证码去我的 Gmail 取。
+6. 领取：只自动领已核对、真正免费、不用绑卡、实名、钱包的。用浏览器里我自己登录的账号，一个活动领一份，先核对域名。我只登录一次，之后你自己来：已登录的直接用，新网站自己点「用 Google / GitHub 继续」。只有 Google 掉线，或网站只能用密码、不支持一键登录时才找我。普通注册信息用我的 Google 账号资料，没有的问我一次并记住。邮箱验证码去我的 Gmail 取。
 7. 写回应用，更新「上次更新时间」。
 
-【需要我的】登录、付款、绑卡、充值、实名、短信验证码、没通过的人机验证、钱包签名、要我判断的条款：放进待你处理，接着做下一条。我说「继续领」，就让我在云端浏览器里登录，再逐条重试。领过、不符合资格、地区不支持的记「没领成」，不再重试。Google 登录页出现数字时，马上告诉我点哪个。
+【需要我的】一键登录不了的网站、付款、绑卡、充值、实名、短信验证码、没通过的人机验证、钱包签名、要我判断的条款：放进待你处理，接着做下一条。我说「继续领」，就让我在云端浏览器里登录，再逐条重试。领过、不符合资格、地区不支持的记「没领成」，不再重试。Google 登录页出现数字时，马上告诉我点哪个。
 
 【提醒】只在有这些时提醒：$50 以上的新活动、48 小时内截止、新的待你处理、试用 3 天内要扣费、新的风险。同一条只提醒一次。
 
@@ -101,10 +101,10 @@ Save each tap at once so it survives a reload. Each run, handle my taps first; m
    General: https://www.ozbargain.com.au/freebies, https://www.hotukdeals.com/tag/freebies, https://slickdeals.net, https://new.xianbao.fun, https://linux.do/c/welfare/36
 4. Verify on the official page: still on, deadline, regions, conditions, and which kind: truly free / free trial / needs deposit / needs volume / needs invite / paid discount. Write "not stated" if the page doesn't say; mark "unverified" if there is no official source.
 5. Same official link ignoring tracking parameters, or same vendor and name = one deal.
-6. Claim only what is verified, truly free and needs no card, KYC or wallet. Use accounts I signed in to myself, one claim per offer; check the domain first. For ordinary sign-up fields use my Google account details; ask me once for anything missing and remember it. Get email codes from my Gmail.
+6. Claim only what is verified, truly free and needs no card, KYC or wallet. Use accounts I signed in to myself, one claim per offer; check the domain first. I sign in once; after that you handle it: reuse signed-in sessions and click "Continue with Google / GitHub" on new sites yourself. Come to me only if Google is signed out or a site has no one-click sign-in. For ordinary sign-up fields use my Google account details; ask me once for anything missing and remember it. Get email codes from my Gmail.
 7. Write back to the app and update "last updated".
 
-[Needs me] Sign-in, payment, card, deposit, KYC, SMS code, a human check that didn't clear, wallet signature, terms I should judge: put it under Waiting for you and go on to the next. When I say "continue claiming", let me sign in in the cloud browser, then retry each. Already claimed, not eligible or wrong region = "not claimed", never retried. If Google's sign-in page shows a number, tell me right away which one to tap.
+[Needs me] A site without one-click sign-in, payment, card, deposit, KYC, SMS code, a human check that didn't clear, wallet signature, terms I should judge: put it under Waiting for you and go on to the next. When I say "continue claiming", let me sign in in the cloud browser, then retry each. Already claimed, not eligible or wrong region = "not claimed", never retried. If Google's sign-in page shows a number, tell me right away which one to tap.
 
 [Alerts] Only for: new deals of $50+, ending within 48 hours, new items waiting for me, trials billing within 3 days, new risks. Each item once.
 

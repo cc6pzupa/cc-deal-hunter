@@ -14,7 +14,7 @@
 帮我装好羊毛猎手，做成小应用：https://github.com/cc6pzupa/cc-deal-hunter
 ```
 
-它会认出自己是哪家 AI，自己读对应的说明，然后一口气做完：做应用 → 检查 Google 登录 → 设好每 2 小时跑一次 → 跑第一轮 → 汇报。你只要在它弹出登录时登一下。
+它会认出自己是哪家 AI，自己读对应的说明，然后一口气做完：做应用 → 检查 Google 登录 → 设好每 2 小时跑一次 → 跑第一轮 → 汇报。你只要第一次登录一下 Google，之后它自己登录。
 
 之后想改就直接说，比如「只要 AI 和 VPS」「改成 4 小时一次」「停掉」。
 
@@ -47,12 +47,13 @@
 
 | AI 自己做 | 留给你 |
 |---|---|
-| 填注册资料、去你的 Gmail 取邮箱验证码 | 登录、短信验证码 |
+| 填注册资料、去你的 Gmail 取邮箱验证码 | **第一次**登录 Google、短信验证码 |
+| 之后自动登录，新网站自己点「用 Google 继续」 | 不支持一键登录的网站 |
 | 解人机验证，试 3 次不过才交给你 | 付款、绑卡、充值 |
 | 领取、记录、到期归档 | 实名认证、连接钱包、签名授权 |
 
 - 注册资料里，姓名和邮箱用你 Google 账号的，手机号只问你一次；生日、职业等由 AI 生成一套固定的成年人资料。想用真实信息，直接告诉它。
-- 第一次登录 Google 时，它会把手机上要点的数字告诉你。
+- 第一次登录 Google 时，它会把手机上要点的数字告诉你。之后登录状态会保留；Google 偶尔会让登录过期，那时再登一次就行。
 - 建议用专门薅羊毛的账号，**不要在云电脑里登录主力邮箱、银行或交易所**。
 - 一人一份，不注册小号。细则见 [`claiming.md`](skills/deal-hunter/references/claiming.md)。
 
@@ -129,7 +130,7 @@ Send this to your AI. That's it:
 Set up Deal Hunter for me as a mini app: https://github.com/cc6pzupa/cc-deal-hunter
 ```
 
-It works out which AI it is, reads its own instructions and does everything: builds the app → checks your Google sign-in → sets a 2-hour schedule → runs the first batch → reports. You only sign in when it asks.
+It works out which AI it is, reads its own instructions and does everything: builds the app → checks your Google sign-in → sets a 2-hour schedule → runs the first batch → reports. You sign in to Google once; after that it signs in by itself.
 
 Change things any time by saying so, for example "only AI and VPS", "every 4 hours" or "stop".
 
@@ -145,11 +146,13 @@ Change things any time by saying so, for example "only AI and VPS", "every 4 hou
 
 | The AI does | You do |
 |---|---|
-| Fills sign-up forms, fetches email codes from your Gmail | Sign-ins, SMS codes |
+| Fills sign-up forms, fetches email codes from your Gmail | The **first** Google sign-in, SMS codes |
+| Signs in by itself after that, using "Continue with Google" on new sites | Sites without one-click sign-in |
 | Solves CAPTCHAs, handing over after 3 failed tries | Payments, cards, deposits |
 | Claims, records, archives | Identity checks, wallet connections, signatures |
 
 - Sign-up forms use the name and email from your Google account and a phone number it asks for once; birthday, occupation and similar fields come from one generated adult profile. Tell it if you want your real details used.
+- Sessions are kept after the first sign-in. If Google ever expires it, you sign in once more.
 - Use a dedicated deals account. **Don't sign in to your main email, bank or exchange on a cloud computer.**
 - One claim per person, no alt accounts. Details: [`claiming.md`](skills/deal-hunter/references/claiming.md).
 

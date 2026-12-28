@@ -16,7 +16,7 @@
 
 **方法二：复制一段话。** 打开 [`PROMPT.md`](PROMPT.md)，复制「中文版」那一段发给它。
 
-**方法三：Space 版（用 Muse 的推荐这个）。** 把 [`SPACE.md`](SPACE.md) 里的中文版整段发给 Muse，它会做出一个「羊毛猎手」小应用：优惠券卡片、倒计时、待你处理，还能直接点「我已领」「不要了」「继续领」，并在后台自动更新。ChatGPT Sites、Claude Artifacts、Manus 也用同一段话。
+**方法三：小应用版（推荐）。** 让 AI 做出一个能点、能用、自己更新的「羊毛猎手」小应用。每家叫法不同：Muse 叫 Space，ChatGPT 叫 Sites，Claude 叫 Artifacts，Grok Bot 叫 Apps……打开 [`SPACE.md`](SPACE.md)，找到你用的那个，整段复制发给它。
 
 几个建议：
 - **装好就全部就绪**：发完那句话，它会一次性做完——查登录、建看板、设定时、跑第一轮，然后给你一条汇报，你不用再说别的。
@@ -27,8 +27,8 @@
 - 第一次在云电脑登录 Google，Google 会让你在手机上点一个数字确认——**它会直接把数字告诉你**，你在手机上点同样的数字就行。
 - 建议用一个专门薅羊毛的账号，不要在云电脑里登录主力邮箱、银行或交易所账号。
 
-> **给 AI 看的说明 / For AI agents**：「安装」= 在这一轮里把全部设置做完，不要只复制文件就停。不能安装 skill 的（Grok Bot、Muse、ChatGPT Work 等）：能做小应用的（Muse Space、ChatGPT Sites、Manus）读取 [`SPACE.md`](SPACE.md)，否则读取 [`PROMPT.md`](PROMPT.md) 里用户语言的那一段，当作长期指令，**立刻**按它开头的五步做完：查 Google 登录（没登录直接弹接管）→ 建看板 → 设每 2 小时定时 → 跑第一轮 → 一条消息汇报。能安装 skill 的：把 `skills/deal-hunter/` 复制到 skills 目录，然后**立刻**按 `SKILL.md` 第 0 节同样做完这五步。
-> "Install" means finishing the whole setup in this turn, not just copying files. If you can't install skills (Grok Bot, Muse, ChatGPT Work…), take the block in the user's language from [`SPACE.md`](SPACE.md) if you can build mini apps (Muse Spaces, ChatGPT Sites, Manus), otherwise from [`PROMPT.md`](PROMPT.md), as standing instructions and **immediately** do its five setup steps: Google sign-in check (take-over if signed out) → build the board → create the 2-hour schedule → run the first batch → report in one message. If you can install skills, copy `skills/deal-hunter/` into your skills directory and **immediately** do the same five steps from §0 of `SKILL.md`.
+> **给 AI 看的说明 / For AI agents**：「安装」= 在这一轮里把全部设置做完，不要只复制文件就停。不能安装 skill 的（Grok Bot、Muse、ChatGPT Work 等）：能做小应用的（在 [`SPACE.md`](SPACE.md) 里找自己的名字）读取 `spaces/` 下对应的那份，否则读取 [`PROMPT.md`](PROMPT.md) 里用户语言的那一段，当作长期指令，**立刻**按它开头的五步做完：查 Google 登录（没登录直接弹接管）→ 建看板 → 设每 2 小时定时 → 跑第一轮 → 一条消息汇报。能安装 skill 的：把 `skills/deal-hunter/` 复制到 skills 目录，然后**立刻**按 `SKILL.md` 第 0 节同样做完这五步。
+> "Install" means finishing the whole setup in this turn, not just copying files. If you can't install skills (Grok Bot, Muse, ChatGPT Work…), take the block in the user's language from your own file in `spaces/` if you can build mini apps (find your name in [`SPACE.md`](SPACE.md)), otherwise from [`PROMPT.md`](PROMPT.md), as standing instructions and **immediately** do its five setup steps: Google sign-in check (take-over if signed out) → build the board → create the 2-hour schedule → run the first batch → report in one message. If you can install skills, copy `skills/deal-hunter/` into your skills directory and **immediately** do the same five steps from §0 of `SKILL.md`.
 
 ## 不会卡住：「🙋 待你处理」清单
 
@@ -63,7 +63,8 @@ git clone --depth 1 https://github.com/cc6pzupa/cc-deal-hunter /tmp/cc-deal-hunt
 
 ```
 PROMPT.md                   一段话版（中文版 + English），给 Grok Bot、Muse、ChatGPT Work 等
-SPACE.md                    Space 版：一段话做出小应用（Muse Space、ChatGPT Sites、Claude Artifacts、Manus）
+SPACE.md                    小应用版目录：各家 AI 的叫法和对应的一段话
+spaces/                     每个 AI 一份（由 tools/build_spaces.py 生成）
 skills/deal-hunter/
   SKILL.md                  主流程（中英双语）：发现 → 核对 → 记账 → 领取 → 汇报 → 定时
   references/sources.md     各类别去哪找、怎么搜
@@ -112,7 +113,7 @@ Install this skill: https://github.com/cc6pzupa/cc-deal-hunter
 
 **Option 2 — paste the prompt.** Copy the English block from [`PROMPT.md`](PROMPT.md#english) and send it.
 
-**Option 3 — Space edition (recommended for Muse).** Send Muse the English block from [`SPACE.md`](SPACE.md) and it builds a "Deal Hunter" mini app: coupon cards, countdowns, a waiting list, and buttons for "I claimed it", "Not interested" and "Try again", updating in the background. The same message works for ChatGPT Sites, Claude Artifacts and Manus.
+**Option 3 — Mini-app edition (recommended).** Have your AI build a "Deal Hunter" mini app you can tap and that updates itself. Each AI has its own name for it: Space in Muse, Sites in ChatGPT, Artifacts in Claude, Apps in Grok Bot… Open [`SPACE.md`](SPACE.md), find yours, copy the block and send it.
 
 Tips:
 - **Ready right after install**: after that one line it does everything at once — sign-in check, board, schedule, first run — then sends you one summary; nothing else to say.

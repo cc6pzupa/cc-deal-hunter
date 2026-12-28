@@ -14,7 +14,7 @@ Goal: the user never has to browse for deals. You **discover → verify → clas
 Files in this skill / 本 skill 的文件：
 - `references/sources.md` — where to look for each category / 每类去哪找、怎么搜
 - `references/claiming.md` — browser sign-in per platform, claim flow, stop rules / 各平台浏览器怎么登录、领取流程、停止条件
-- `references/spaces.md` — build the board as a mini app: Muse Spaces, ChatGPT Sites, Claude Artifacts, Manus web apps / 把看板做成小应用
+- `references/spaces.md` — build the board as a mini app: what each AI calls it, where data and schedule go / 把看板做成小应用：各家 AI 的叫法、数据和定时放哪里
 - `scripts/ledger.py` — local ledger: de-dupe, auto-archive, claim log, digest (Python stdlib only) / 本地账本
 - `scripts/dashboard.html` — board template used by `ledger.py dashboard` / 看板模板
 - `scripts/feeds.py` — read any RSS/Atom feed as JSON, newest first, `--grep` to filter / 读 RSS、Atom 源，可按关键词过滤
@@ -78,7 +78,7 @@ What it shows / 看板内容：
 How to build it on each platform / 各平台怎么建：
 - The board is **in Chinese by default** with a 中文/EN toggle; use English only if the user asks. / 看板**默认中文**，右上角可切换英文；用户要求才默认英文。
 - **Can run Python / 能运行 Python**：`python3 scripts/ledger.py dashboard` writes a prebuilt, self-contained HTML board to `~/.deal-hunter/dashboard.html`; open it in the browser and give the user the path. Re-run after every batch. / 生成单文件 HTML 看板，用浏览器打开并把路径告诉用户；每跑完一轮重新生成。
-- **Can build mini apps / 能做小应用的平台** (Muse Spaces, ChatGPT Sites, Claude Artifacts, Manus web apps)：read `references/spaces.md` first and build the board as an interactive app with working buttons. Every run, handle what the user tapped before anything else. / 先读 `references/spaces.md`，把看板做成能点的应用；每轮先处理用户在应用里点过的。
+- **Can build mini apps / 能做小应用的平台** (Muse Space, ChatGPT Sites, Claude Artifacts, Grok Bot Apps, Perplexity, Manus, Gemini Canvas, Genspark, Copilot…)：read `references/spaces.md` first and build the board as an interactive app with working buttons. Every run, handle what the user tapped before anything else. / 先读 `references/spaces.md`，把看板做成能点的应用；每轮先处理用户在应用里点过的。
 - **Other cloud computers / 其他云电脑**：build the board as a page on the cloud computer (copy the layout of `scripts/dashboard.html`, fill its `DATA` with the items) or in the platform's canvas/document feature; keep it open and refresh it after each run. / 在云电脑上做成网页（照 `scripts/dashboard.html` 的布局，把数据填进 `DATA`），或用平台的画布/文档功能；保持打开，每轮刷新。
 
 ## 1. Discover / 发现

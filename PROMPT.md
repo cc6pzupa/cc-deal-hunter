@@ -1,7 +1,7 @@
 # 羊毛猎手 · 一段话版 / Deal Hunter · Paste-in prompt
 
-For AIs that **can't install skills** (Grok Bot, Muse, ChatGPT Work…): copy the block in your language and send it to the AI. These agents have a built-in cloud computer — when claiming needs a login, the AI will ask you to take over the browser and sign in yourself; the login is kept afterwards. If the platform can build mini apps (Muse Spaces, ChatGPT Sites, Manus), use [`SPACE.md`](SPACE.md) instead.
-给**不能装 skill** 的 AI 用：复制对应语言的那一段发给 AI。这几个都内置云电脑，自动领取需要登录时 AI 会请你接管浏览器自己登录，登录之后会一直保留。能做小应用的（Muse Space、ChatGPT Sites、Manus），改用 [`SPACE.md`](SPACE.md)。
+For AIs that **can't install skills** (Grok Bot, Muse, ChatGPT Work…): copy the block in your language and send it to the AI. These agents have a built-in cloud computer — when claiming needs a login, the AI will ask you to take over the browser and sign in yourself; the login is kept afterwards. If the platform can build mini apps (Muse, ChatGPT, Claude, Grok Bot, Perplexity, Manus, Gemini…), use [`SPACE.md`](SPACE.md) instead.
+给**不能装 skill** 的 AI 用：复制对应语言的那一段发给 AI。这几个都内置云电脑，自动领取需要登录时 AI 会请你接管浏览器自己登录，登录之后会一直保留。能做小应用的（Muse、ChatGPT、Claude、Grok Bot、Perplexity、Manus、Gemini 等），改用 [`SPACE.md`](SPACE.md)。
 
 AIs that can install skills (Claude, ChatGPT/Codex, Gemini CLI, Cursor…) should install the `skills/deal-hunter` folder instead — it adds a local ledger, de-dupe and digest scripts.
 能装 skill 的平台请直接安装 `skills/deal-hunter` 文件夹，功能更完整。

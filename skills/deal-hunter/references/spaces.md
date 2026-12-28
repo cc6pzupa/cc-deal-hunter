@@ -1,18 +1,23 @@
-# Mini-app boards: Muse Spaces and similar / 小应用看板：Muse Space 及同类
+# Mini-app boards / 小应用看板
 
-A Muse **Space** is a small interactive app the AI builds from a chat message; it sits in the sidebar and updates in the background. It is not a project folder. Where the platform can build one, the board should be that app, not a static page.
-Muse 的 **Space** 是 AI 按一句话做出来的互动小应用，放在侧边栏、后台自动更新，不是项目文件夹。平台能做这种应用的，看板就做成应用，不要做静态页。
+Many AIs can build a small interactive app from a chat message and host it. Each has its own name for it: Muse calls it a **Space**. Where the platform can build one, the board should be that app, not a static page. It is not a project folder.
+很多 AI 能按一句话做出能点、能用的小应用并托管，各家叫法不同，Muse 叫 **Space**。平台能做的，看板就做成应用，不要做静态页。它不是项目文件夹。
 
-Last checked 2026-12, from announcements and search results rather than hands-on use. If the platform behaves differently, follow the platform.
-2026-12 根据公告和搜索结果整理，没有逐个实测；和实际不一致时以平台为准。
+From public information (2026-12), not tested one by one; names change. If yours differs, use the feature that does the same job and tell the user what it's called.
+按公开资料整理（2026-12），没有逐个实测，名称会变。对不上就用作用相同的功能，并告诉用户叫什么。
 
-| Platform 平台 | Build with 用什么做 | Data 数据 | Watch out 注意 |
-|---|---|---|---|
-| **Muse** (Meta) | Space | Inside the Space / 存在 Space 里 | How taps reach the agent and the update interval aren't documented: test both. Spaces can be made public: keep it private / 按钮能否传回 AI、多久更新一次没有公开说明，要实测；Space 可以公开，要保持私有 |
-| **ChatGPT** | Sites (paid plans, beta / 付费套餐公测) | The Site's database / Sites 数据库 | Starts private; publishing is a separate step / 默认私有，公开是另外一步 |
-| **Claude** | Artifact with the database capability / 带数据库的 Artifact | The artifact's database / Artifact 数据库 | Starts private. Everyone who can open it sees the data / 默认私有；能打开的人都能看到数据 |
-| **Manus** | Web app with a database / 带数据库的网页应用 | The app's database / 应用数据库 | Check who can open the link / 确认谁能打开链接 |
-| Others 其他 (Perplexity, Grok Bot, Gemini…) | No equivalent found / 没查到同类功能 | — | Use the HTML board or a sheet (SKILL.md §0.5) / 用 HTML 看板或表格 |
+| Platform 平台 | App 应用叫什么 | Data 数据 | Schedule 定时 | Watch out 注意 |
+|---|---|---|---|---|
+| Muse | **Space** | In the Space / Space 里 | Background updates 后台更新 | Interval and how taps reach the agent aren't documented; can be made public / 更新间隔、按钮怎么传回 AI 没有公开说明；可能被设成公开 |
+| ChatGPT | **Sites** | The Site's database 自带数据库 | Scheduled tasks | Starts private; tasks may not see Project files / 默认私有；定时任务可能读不到 Project 文件 |
+| Claude | **Artifacts** | The artifact's database 自带数据库 | Scheduled tasks 定时任务 | Anyone who can open it sees the data / 能打开的人都能看到数据 |
+| Grok Bot | **Apps** (grok.me) | Its own Postgres 自带数据库 | Routines | The user must press publish; eligible paid plans / 要用户点发布；部分付费套餐 |
+| Perplexity | **Computer** website 网站 (pplx.app) | App database unconfirmed; else a Project file / 数据库未确认，否则用 Project 文件 | Automations (≥ 15 min) | Choose private visibility / 可见范围选私有 |
+| Manus | **Web app** 网页应用 | Built-in database 自带数据库 | Scheduled tasks | One app, updated in place / 只更新一个 |
+| Gemini | **Canvas** app | Google Sheet | Schedules in Task (formerly Spark) | Background tasks may not open Canvas / 后台任务可能打不开 Canvas |
+| Genspark | **Genspark Code** app (formerly AI Developer) | Live database 线上数据库 | Genspark Claw | Development and live databases are separate / 开发库和线上库分开 |
+| Microsoft Copilot | **Cowork** app / Copilot Pages | Excel in OneDrive | Scheduled tasks 定时任务 | App Builder is retired; needs Premium or Pro / App Builder 已停用；要 Premium 或 Pro |
+| Others 其他 | Find its name 看它怎么叫 | App database, else a sheet 数据库或表格 | Built-in scheduler 自带定时 | Say what's missing 缺什么就直说 |
 
 ## What the app must do / 应用要做到
 
@@ -32,4 +37,4 @@ Last checked 2026-12, from announcements and search results rather than hands-on
 - **Pick one source of truth / 只认一份数据**：if `scripts/ledger.py` runs and its folder survives between runs, the ledger is the record and the app mirrors it (keep the ledger `id`); otherwise the app's own data is the record. / 能跑账本脚本且文件夹能跨轮保留，就以账本为准、应用同步显示（沿用账本 `id`）；否则以应用里的数据为准。
 - **Check before finishing / 做完检查**：click every tab and button, test one scheduled run end to end, delete test data, tell the user the real update interval and what's missing. / 每个分栏和按钮点一遍，完整试跑一次定时，删掉测试数据，告诉用户实际更新频率和缺了什么。
 
-Sources / 出处：[TechCrunch: Muse Spaces](https://techcrunch.com/2026/11/06/meta-introduces-spaces-a-new-way-to-collaborate-with-your-muse-agent/) · [Meta: Muse](https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/) · [ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)
+Sources / 出处：[Muse](https://techcrunch.com/2026/11/06/meta-introduces-spaces-a-new-way-to-collaborate-with-your-muse-agent/) · [ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) · [Grok Bot Apps](https://www.testingcatalog.com/grok-bot-can-now-build-and-deploy-apps-with-hosting-and-sign-in/) · [Perplexity](https://www.perplexity.ai/help-center/en/articles/20260711-publishing-your-website-to-the-web) · [Manus](https://manus.im/features/webapp) · [Gemini](https://support.google.com/gemini/answer/17094507) · [Genspark](https://www.genspark.ai/helpcenter/ai-developer) · [Copilot](https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app)

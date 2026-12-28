@@ -70,7 +70,7 @@ During install, right after the Google check — before searching — set up the
 查完 Google 登录、开始搜之前，先给用户**建一个羊毛看板**。之后找到的、领到的都放上去，每跑一轮刷新一次。
 
 What it shows / 看板内容：
-- **Look / 样式**：each deal is a coupon — value and cost type in white on a solid category-coloured stub, countdown at top right, one action button, a stamp when claimed; meadow green overall, yellow only where the user must act; categories as coloured tiles; the best free deal enlarged first; "waiting for you" and the money totals lead the page. Never link to a `risk` item's page. / 每条做成一张优惠券：票根按类别用实色、白字写价值和成本类型；右上角倒计时；一个操作按钮；领到的盖章；主色草地绿，黄色只用在要用户动手的地方；类别做成彩色卡；最值得的免费券放大排第一；「待你处理」和金额放最上面。风险条目不放可点击的链接。
+- **Look / 样式**：each deal is a coupon — value and cost type in white on a solid category-coloured stub, countdown at top right, one action button, a stamp when claimed; light page, pale blue summary, dark buttons, yellow only where the user must act; categories as coloured tiles; the best free deal enlarged first; "waiting for you" and the money totals lead the page. Never link to a `risk` item's page. / 每条做成一张优惠券：票根按类别用实色、白字写价值和成本类型；右上角倒计时；一个操作按钮；领到的盖章；浅底、浅天蓝的总览、深墨色按钮，黄色只用在要用户动手的地方；类别做成彩色卡；最值得的免费券放大排第一；「待你处理」和金额放最上面。风险条目不放可点击的链接。
 - **Stats / 统计**：Active 进行中 · New today 今日新增 · Ending within 48h 48 小时内截止 · Waiting for you 待你处理 · Unverified 待核实 · Claimed 已领 · Still up for grabs $ 可领价值 · Claimed so far $ 已领到
 - **Tabs / 分栏**：🙋 Waiting for you 待你处理 (default when not empty / 有内容时默认打开) · New today 今日新发现 · Top value 高价值 · AI · Crypto · Banks & cards 银行与卡 · VPS & cloud VPS 与云 · Software 软件 · Ending soon 即将截止 · Archive 已结束 · ⚠️ Risk 风险 · All 全部
 - **Search / 搜索** over title, offer, sources / 按名称、内容、来源搜

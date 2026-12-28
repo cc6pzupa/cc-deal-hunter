@@ -9,24 +9,24 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap">
 <style>
 :root {
-  --bg:#edf1ea; --card:#fff; --line:#d3dbcf; --text:#16221b; --muted:#56635a; --chip:#eef2ec;
-  --field:#17613b; --field-2:#1f7549; --on-field:#fff; --on-field-2:#cfe6d8; --brand:#17613b;
+  --bg:#f3f5f8; --card:#fff; --line:#d9dee6; --text:#1b2333; --muted:#586174; --chip:#eef1f5;
+  --sky:#d5e9f8; --hill:#a9d58c; --on-sky:#1b2333; --on-sky-2:#43536b; --ink:#1b2333; --on-ink:#fff; --on-ink-2:#c3cad8;
   --act:#ffd23f; --on-act:#2b2100;
   --hot:#ad3d06; --hot-soft:#ffe6d6; --risk-text:#a91d2a; --ok:#17613b;
-  --ai:#5546cf; --crypto:#bd430b; --bank:#0a639c; --vps:#08736a; --software:#a82a70; --risk:#b3202c; --other:#55615a; --off:#7b857e;
+  --ai:#5546cf; --crypto:#bd430b; --bank:#0a639c; --vps:#08736a; --software:#a82a70; --risk:#b3202c; --other:#556072; --off:#747d8c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg:#0f1512; --card:#1a221d; --line:#334038; --text:#e9efe9; --muted:#a0ada4; --chip:#28332c;
-    --field:#124a2e; --field-2:#195c3a; --brand:#7fd6a4;
-    --hot:#ffa877; --hot-soft:#472610; --risk-text:#ff969d; --ok:#7fd6a4; --off:#4a554e; --other:#5b675f;
+    --bg:#11151d; --card:#1b212c; --line:#343d4c; --text:#e9edf4; --muted:#a0aabb; --chip:#29313f;
+    --sky:#1d2c49; --hill:#2f5a41; --on-sky:#eef3fb; --on-sky-2:#b3c1d8; --ink:#e9edf4; --on-ink:#1b2333; --on-ink-2:#4d586c;
+    --hot:#ffa877; --hot-soft:#472610; --risk-text:#ff969d; --ok:#7fd6a4; --off:#4a5261; --other:#596274;
   }
 }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--text); font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif; }
 button, input { font:inherit; color:inherit; }
 button { cursor:pointer; }
-:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .wrap { max-width:1120px; margin:0 auto; padding:24px 20px 64px; }
 header { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
 h1 { font-size:22px; font-weight:800; line-height:1.25; margin:0; }
@@ -35,19 +35,19 @@ h1 { font-size:22px; font-weight:800; line-height:1.25; margin:0; }
 #q::placeholder { color:var(--muted); opacity:1; }
 .lang { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:8px 13px; }
 
-/* summary: the meadow / 总览：草地 */
+/* summary: sheep under the sky, night in dark mode / 总览：天空下的羊，深色模式是夜空 */
 .sum { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:14px; }
 .sum.calm { grid-template-columns:minmax(0,1fr); }
-.field { position:relative; overflow:hidden; background:var(--field); color:var(--on-field); border-radius:18px; padding:22px 26px 20px; min-height:178px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+.field { position:relative; overflow:hidden; background:var(--sky); color:var(--on-sky); border-radius:18px; padding:22px 26px 20px; min-height:178px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
 .field > div { position:relative; z-index:1; }
 .scene { position:absolute; right:0; bottom:0; width:340px; height:150px; }
 .money { display:flex; flex-wrap:wrap; gap:8px 44px; }
-.money span { display:block; color:var(--on-field-2); font-size:13px; }
+.money span { display:block; color:var(--on-sky-2); font-size:13px; }
 .money b { display:block; font-size:46px; font-weight:800; line-height:1.12; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
 .money div + div b { font-size:28px; line-height:1.84; }
-.counts { display:flex; flex-wrap:wrap; gap:4px 20px; color:var(--on-field-2); font-size:13px; }
-.counts b { color:var(--on-field); font-variant-numeric:tabular-nums; margin-left:5px; }
-.counts .hot, .counts .hot b { color:var(--act); }
+.counts { display:flex; flex-wrap:wrap; gap:4px 20px; color:var(--on-sky-2); font-size:13px; }
+.counts b { color:var(--on-sky); font-variant-numeric:tabular-nums; margin-left:5px; }
+.counts .hot, .counts .hot b { color:var(--hot); }
 .todo { background:var(--act); color:var(--on-act); border-radius:18px; padding:20px 22px; display:flex; flex-direction:column; gap:4px; }
 .todo b { font-size:21px; font-weight:800; line-height:1.3; }
 .todo p { margin:0; font-size:13px; }
@@ -69,8 +69,8 @@ h1 { font-size:22px; font-weight:800; line-height:1.25; margin:0; }
 .tab { flex:none; border:0; background:none; border-radius:999px; padding:6px 13px; white-space:nowrap; }
 .tab:hover { background:var(--card); }
 .tab i { font-style:normal; font-size:12px; color:var(--muted); margin-left:5px; font-variant-numeric:tabular-nums; }
-.tab[aria-pressed="true"] { background:var(--field); color:var(--on-field); font-weight:700; }
-.tab[aria-pressed="true"] i { color:var(--on-field-2); }
+.tab[aria-pressed="true"] { background:var(--ink); color:var(--on-ink); font-weight:700; }
+.tab[aria-pressed="true"] i { color:var(--on-ink-2); }
 .sep { flex:none; width:1px; height:18px; background:var(--line); margin:0 8px; }
 .hint { color:var(--muted); margin:0 0 14px; }
 .hint:empty { display:none; }
@@ -94,7 +94,7 @@ h1 { font-size:22px; font-weight:800; line-height:1.25; margin:0; }
 .stub b.long { font-size:23px; }
 .stub b.txt { font-size:19px; line-height:1.3; letter-spacing:0; }
 .stub .cost { border:1px solid #ffffff8c; border-radius:999px; padding:1px 9px; font-size:12px; }
-.stub .cost.free { background:#fff; border-color:#fff; color:#16221b; font-weight:600; }
+.stub .cost.free { background:#fff; border-color:#fff; color:#1b2333; font-weight:600; }
 .body { border-left:2px dashed var(--line); margin:13px 0; padding:2px 18px 0 17px; display:flex; flex-direction:column; gap:7px; min-width:0; }
 .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
 .title { font-size:16px; font-weight:700; line-height:1.4; margin:0; overflow-wrap:anywhere; }
@@ -108,8 +108,8 @@ h1 { font-size:22px; font-weight:800; line-height:1.25; margin:0; }
 .note { font-size:13px; overflow-wrap:anywhere; color:var(--muted); }
 .note.hot { color:var(--hot); } .note.risk { color:var(--risk-text); }
 .foot { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:auto; padding-top:2px; }
-.btn { flex:none; text-decoration:none; border:1px solid var(--line); border-radius:9px; padding:5px 14px; font-size:13px; font-weight:700; color:var(--brand); white-space:nowrap; }
-.btn:hover { border-color:var(--brand); }
+.btn { flex:none; text-decoration:none; border:1px solid var(--line); border-radius:9px; padding:5px 14px; font-size:13px; font-weight:700; color:var(--text); white-space:nowrap; }
+.btn:hover { border-color:var(--ink); }
 .btn.go { background:var(--act); border-color:var(--act); color:var(--on-act); }
 .btn.go:hover { border-color:var(--on-act); }
 details { min-width:0; font-size:13px; color:var(--muted); }
@@ -125,7 +125,7 @@ details a { color:inherit; }
 .pick .stub b { font-size:52px; } .pick .stub b.long { font-size:42px; } .pick .stub b.txt { font-size:28px; }
 .pick .stub > svg { width:170px; height:170px; left:-22px; bottom:-26px; }
 .pick .title { font-size:22px; } .pick .offer { font-size:16px; } .pick .body { padding:4px 24px 0 24px; }
-.pick .btn { background:var(--field); border-color:var(--field); color:var(--on-field); padding:8px 22px; font-size:14px; }
+.pick .btn { background:var(--ink); border-color:var(--ink); color:var(--on-ink); padding:8px 22px; font-size:14px; }
 .flag { align-self:flex-start; background:var(--act); color:var(--on-act); border-radius:6px; padding:1px 10px; font-size:13px; font-weight:700; }
 .empty { grid-column:1/-1; color:var(--muted); text-align:center; padding:56px 0; margin:0; }
 
@@ -147,7 +147,7 @@ details a { color:inherit; }
 </head>
 <body>
 <div class="wrap">
-  <header><svg width="46" height="46" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="15" fill="#17613b"/><g transform="translate(6 7) scale(.86)"><g fill="#10231a"><rect x="22" y="42" width="4" height="12" rx="2"/><rect x="39" y="42" width="4" height="12" rx="2"/></g><g fill="#fff"><circle cx="20" cy="27" r="11"/><circle cx="31" cy="21" r="12"/><circle cx="43" cy="24" r="11"/><circle cx="46" cy="33" r="9"/><circle cx="32" cy="34" r="12"/><circle cx="19" cy="35" r="8"/></g><g fill="#10231a"><ellipse cx="12" cy="26" rx="7" ry="9"/><ellipse cx="19" cy="20" rx="5" ry="2.6" transform="rotate(-24 19 20)"/></g><circle cx="10" cy="24" r="1.3" fill="#fff"/></g></svg><div><h1 id="h1"></h1><span class="sub" id="updated"></span></div><input id="q" type="search" autocomplete="off"><button class="lang" type="button" id="lang"></button></header>
+  <header><svg width="46" height="46" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="15" fill="#9fd0f2"/><g transform="translate(6 7) scale(.86)"><g fill="#10231a"><rect x="22" y="42" width="4" height="12" rx="2"/><rect x="39" y="42" width="4" height="12" rx="2"/></g><g fill="#fff"><circle cx="20" cy="27" r="11"/><circle cx="31" cy="21" r="12"/><circle cx="43" cy="24" r="11"/><circle cx="46" cy="33" r="9"/><circle cx="32" cy="34" r="12"/><circle cx="19" cy="35" r="8"/></g><g fill="#10231a"><ellipse cx="12" cy="26" rx="7" ry="9"/><ellipse cx="19" cy="20" rx="5" ry="2.6" transform="rotate(-24 19 20)"/></g><circle cx="10" cy="24" r="1.3" fill="#fff"/></g></svg><div><h1 id="h1"></h1><span class="sub" id="updated"></span></div><input id="q" type="search" autocomplete="off"><button class="lang" type="button" id="lang"></button></header>
   <section class="sum" id="sum"></section>
   <nav class="cats" id="cats"></nav>
   <nav class="tabs" id="tabs"></nav>
@@ -184,7 +184,7 @@ const t = (k, v) => { let s = (T[lang][k] ?? k); for (const x in (v || {})) s = 
 const SHEEP = `<g fill="#0c2417"><rect x="22" y="42" width="4" height="12" rx="2"/><rect x="39" y="42" width="4" height="12" rx="2"/></g><g fill="#fff"><circle cx="20" cy="27" r="11"/><circle cx="31" cy="21" r="12"/><circle cx="43" cy="24" r="11"/><circle cx="46" cy="33" r="9"/><circle cx="32" cy="34" r="12"/><circle cx="19" cy="35" r="8"/></g><g fill="#0c2417"><ellipse cx="12" cy="26" rx="7" ry="9"/><ellipse cx="19" cy="20" rx="5" ry="2.6" transform="rotate(-24 19 20)"/></g><circle cx="10" cy="24" r="1.3" fill="#fff"/>`;
 // One sheep per claimed deal, up to 7 / 每领到一条，草地上多一只羊，最多 7 只
 const SPOTS = [[232, 40, 1.12], [168, 62, .74], [292, 58, .7], [118, 74, .56], [206, 84, .5], [272, 92, .46], [84, 92, .44]];
-const scene = (n) => `<svg class="scene" viewBox="0 0 340 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 150C70 92 150 84 210 100S310 112 340 88V150Z" fill="var(--field-2)"/>${SPOTS.slice(0, Math.max(1, Math.min(n, 7))).map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${SHEEP}</g>`).join("")}</svg>`;
+const scene = (n) => `<svg class="scene" viewBox="0 0 340 150" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 150C70 112 150 98 210 106S310 114 340 98V150Z" fill="var(--hill)"/>${SPOTS.slice(0, Math.max(1, Math.min(n, 7))).map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${SHEEP}</g>`).join("")}</svg>`;
 const icon = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
 const ICONS = {
   ai: icon("M11 2l2.2 6.8L20 11l-6.800 2.200L11 20l-2.200-6.800L2 11l6.800-2.200zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"),

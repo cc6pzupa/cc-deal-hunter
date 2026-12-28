@@ -23,7 +23,7 @@ Save each tap at once so it survives a reload. Each run, handle my taps first; m
 [Every run]
 1. Read the app's data and handle my taps. If you can't read it, stop and tell me; never overwrite it with an empty one.
 2. Archive what's past its deadline; re-open the official page of anything not checked for 3 days and archive it if it ended.
-3. Search the last few days: https://wool.eshop.us.ci/rss.xml first, then official announcement and pricing pages, Reddit, Doctor of Credit, LowEndTalk, NodeSeek, linux.do.
+3. Search the last few days. Read these free sources first: https://rhinoloot.pages.dev/feed.xml (AI), https://aicredits.tech (AI), https://www.doctorofcredit.com/category/bank-account-bonuses/ (banks), https://lowendbox.com/feed/ (VPS), https://www.gamerpower.com/rss/giveaways (games). Then search official announcement and pricing pages, Reddit, LowEndTalk, NodeSeek and linux.do; for crypto, exchange announcements. Skip any that is down or empty; tell me only if none can be read.
 4. Verify on the official page: still on, deadline, regions, conditions, and which kind: truly free / free trial / needs deposit / needs volume / needs invite / paid discount. Write "not stated" if the page doesn't say; mark "unverified" if there is no official source.
 5. Same official link ignoring tracking parameters, or same vendor and name = one deal.
 6. Claim only what is verified, truly free and needs no card, KYC or wallet. Use accounts I signed in to myself, one claim per offer; check the domain first. For ordinary sign-up fields use my Google account details; ask me once for anything missing and remember it. Get email codes from my Gmail.

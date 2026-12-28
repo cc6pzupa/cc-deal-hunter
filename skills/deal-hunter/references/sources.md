@@ -6,11 +6,25 @@ Rule: aggregators and communities are only for **leads**; verification always go
 Search in the language of the source: Chinese communities with Chinese keywords, English ones with English keywords.
 按来源的语言搜索：中文社区用中文关键词，英文社区用英文关键词。
 
-## Ready-made verified source / 现成的已核对数据源
+## Start here: free feeds / 先读这些免费来源
 
-| Source 来源 | What 内容 | How 用法 |
+`python3 scripts/feeds.py --preset all` reads them all at once (or `ai`, `bank`, `vps`, `software`). No login or subscription. Skip any that is empty or shows an error; tell the user only if every one fails.
+一次全读：`python3 scripts/feeds.py --preset all`，也可以只读 `ai`、`bank`、`vps`、`software`。不用登录或订阅。空的或报错的跳过，全部失败才告诉用户。
+
+| Source 来源 | What 内容 | Read on 2026-12-28 当天实测 |
 |---|---|---|
-| cc羊毛减 https://wool.eshop.us.ci | Deal posts from X (mostly Chinese), each re-checked against the original post; AI plans, free credits, crypto cards, US cards, banks, promos / X 上的羊毛帖，每条回原帖核对过 | Public RSS 公开 RSS: `python3 scripts/feeds.py https://wool.eshop.us.ci/rss.xml`; MCP at `/api/mcp` (free token on the site, no sign-up) gives category/keyword/deadline queries / 接 MCP 可按类别、关键词、截止时间查 |
+| Rhinoloot https://rhinoloot.pages.dev/feed.xml | AI credits, APIs, contests, in Chinese / AI 额度、API、比赛，中文 | OK. **Non-commercial use only**; fetch only this address, without parameters / **禁止商业使用**；只读这个地址，不带参数 |
+| aicredits.tech https://aicredits.tech/api/extension-deals | AI credits and promo codes / AI 额度和优惠码 | OK (JSON) |
+| Doctor of Credit https://www.doctorofcredit.com/category/bank-account-bonuses/feed/ | US bank bonuses / 美国银行开户奖金 | OK |
+| LowEndBox https://lowendbox.com/feed/ | VPS offers, mixed with articles / VPS 优惠，夹杂文章 | OK |
+| NodeSeek https://rss.nodeseek.com/ | VPS forum, mostly chat; the preset keeps only deal keywords / 论坛，闲聊多，已按关键词过滤 | OK |
+| GamerPower https://www.gamerpower.com/rss/giveaways | Free games / 免费游戏 | OK. Credit GamerPower with a link if you show its data / 展示时要注明并链接 GamerPower |
+| cc羊毛减 https://wool.eshop.us.ci/rss.xml | Deals from X / X 上的羊毛 | **Empty / 是空的** |
+
+No working free feed was found for crypto, crypto cards, or banks outside the US: search for those. linux.do refuses scripts; open it in the browser.
+Crypto、U卡、美国以外的银行没找到能用的免费源，靠搜索。linux.do 拒绝脚本访问，用浏览器打开。
+
+These are leads: always verify on the official page. / 这些只是线索，仍要回官方页核对。
 
 ## AI plans & free credits / AI 订阅与免费额度
 

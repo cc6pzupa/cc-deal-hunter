@@ -79,7 +79,7 @@ tests/                      脚本的冒烟测试：python3 -m unittest discover
 
 ## 数据源
 
-已核对的现成数据源：[cc羊毛减](https://wool.eshop.us.ci)——X 上的中文羊毛帖，每条都回原帖核对过，提供 RSS 和 MCP。其他来源（官方公告、Reddit、Doctor of Credit、LowEndTalk、NodeSeek、linux.do 等）见 [`sources.md`](skills/deal-hunter/references/sources.md)。
+每轮先读一组免费、免登录的来源：[Rhinoloot](https://rhinoloot.pages.dev)、[aicredits.tech](https://aicredits.tech)（AI）、[Doctor of Credit](https://www.doctorofcredit.com)（美国银行）、[LowEndBox](https://lowendbox.com)、[NodeSeek](https://www.nodeseek.com)（VPS）、[GamerPower](https://www.gamerpower.com)（游戏），再上网搜官方公告和社区。每条都回官方页核对。详见 [`sources.md`](skills/deal-hunter/references/sources.md)。
 
 ## 许可
 
@@ -143,7 +143,7 @@ Local agents claim through your own browser (Claude in Chrome and similar extens
 
 ### Data sources
 
-Ready-made verified source: [cc羊毛减](https://wool.eshop.us.ci) — deal posts from X (mostly Chinese), each re-checked against the original post, with RSS and MCP. Other sources (official announcements, Reddit, Doctor of Credit, LowEndTalk, NodeSeek, linux.do…) are listed in [`sources.md`](skills/deal-hunter/references/sources.md).
+Every run starts with free, no-login sources: [Rhinoloot](https://rhinoloot.pages.dev) and [aicredits.tech](https://aicredits.tech) (AI), [Doctor of Credit](https://www.doctorofcredit.com) (US banks), [LowEndBox](https://lowendbox.com) and [NodeSeek](https://www.nodeseek.com) (VPS), [GamerPower](https://www.gamerpower.com) (games), then searches official announcements and communities. Every lead is verified on the official page. See [`sources.md`](skills/deal-hunter/references/sources.md).
 
 ### License
 

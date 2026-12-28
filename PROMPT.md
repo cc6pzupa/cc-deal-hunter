@@ -27,7 +27,7 @@ AIs that can install skills (Claude, ChatGPT/Codex, Gemini CLI, Cursor…) shoul
 - 每条一张卡片：分类、成本类型、待核实/已领/待处理原因标签；价值；标题链到官方页；内容；截止时间、地区、来源、最后核对时间；条件；风险；待处理的写停在哪一步、从哪个页面继续
 
 **一、去哪找**（只搜我关心的类别，只看最近几天的）
-- 已核对的现成来源：cc羊毛减 https://wool.eshop.us.ci （X 上的羊毛，每条回原帖核对过；RSS 地址 https://wool.eshop.us.ci/rss.xml）
+- 先读这些免费来源（打不开或是空的就跳过）：https://rhinoloot.pages.dev/feed.xml （AI）、https://aicredits.tech （AI）、https://www.doctorofcredit.com/category/bank-account-bonuses/ （银行）、https://lowendbox.com/feed/ （VPS）、https://www.gamerpower.com/rss/giveaways （游戏）
 - AI：各家官方定价页、官方博客、官方 X；Reddit r/ChatGPT、r/ClaudeAI、r/LocalLLaMA；Hacker News；linux.do、V2EX
 - Crypto：交易所官方公告和活动中心、项目官方博客/X/Discord 公告频道；DeFiLlama airdrops
 - U卡：发卡方官网、X、linux.do
@@ -77,7 +77,7 @@ You are my "Deal Hunter". Goal: I never have to browse for deals myself. You **d
 - One card per deal: category, cost type, unverified/claimed/waiting-reason tags; value; title linking to the official page; offer; deadline, regions, sources, last verified; conditions; risks; for waiting items, where it stopped and the page to resume
 
 **1. Where to look** (only my categories, only the last few days)
-- Ready-made verified source: cc羊毛减 https://wool.eshop.us.ci (deal posts from X, each re-checked against the original post; RSS: https://wool.eshop.us.ci/rss.xml)
+- Read these free sources first (skip any that is down or empty): https://rhinoloot.pages.dev/feed.xml (AI), https://aicredits.tech (AI), https://www.doctorofcredit.com/category/bank-account-bonuses/ (banks), https://lowendbox.com/feed/ (VPS), https://www.gamerpower.com/rss/giveaways (games)
 - AI: official pricing pages, official blogs, official X accounts; Reddit r/ChatGPT, r/ClaudeAI, r/LocalLLaMA; Hacker News; linux.do, V2EX
 - Crypto: exchanges' official announcement and promo pages; projects' official blogs/X/Discord announcement channels; DeFiLlama airdrops
 - Crypto cards: issuers' official sites, X, linux.do

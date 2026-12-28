@@ -23,7 +23,7 @@
 【每一轮】
 1. 读应用里的数据，处理我点过的。读不到就停下告诉我，不要用空的盖掉。
 2. 过了截止时间的归档；3 天没核对的重开官方页，结束了就归档。
-3. 找最近几天的：先看 https://wool.eshop.us.ci/rss.xml ，再看各家官方公告和定价页、Reddit、Doctor of Credit、LowEndTalk、NodeSeek、linux.do。
+3. 找最近几天的：先读这些免费来源：https://rhinoloot.pages.dev/feed.xml （AI）、https://aicredits.tech （AI）、https://www.doctorofcredit.com/category/bank-account-bonuses/ （银行）、https://lowendbox.com/feed/ （VPS）、https://www.gamerpower.com/rss/giveaways （游戏）；再搜各家官方公告和定价页、Reddit、LowEndTalk、NodeSeek、linux.do，Crypto 看交易所公告。哪个打不开或是空的就跳过；全都读不到才告诉我。
 4. 打开官方页核对：还在不在、截止时间、地区、条件，属于哪种：真正免费/免费试用/要充值/要交易量/要邀请/付费折扣。官方没写的就写「未写明」，找不到官方出处的标「待核实」。
 5. 去掉跟踪参数后官方链接相同，或厂商和名称相同的，合并成一条。
 6. 领取：只自动领已核对、真正免费、不用绑卡、实名、钱包的。用浏览器里我自己登录的账号，一个活动领一份，先核对域名。普通注册信息用我的 Google 账号资料，没有的问我一次并记住。邮箱验证码去我的 Gmail 取。

@@ -26,6 +26,7 @@ Ledger cheat sheet / 账本常用命令：
 | When 时机 | Command 命令 |
 |---|---|
 | before searching 搜之前 | `ledger.py list --status active --brief` |
+| read the free sources first 先读免费来源 | `feeds.py --preset all` |
 | re-check old items 复核旧条目 | `ledger.py list --stale 3 --brief` |
 | record 记账 | `echo '[...]' \| ledger.py add` |
 | pick what to claim 挑能领的 | `ledger.py list --claimable` |

@@ -138,6 +138,18 @@ class Feeds(unittest.TestCase):
             self.assertEqual([o["url"] for o in res[f2.as_uri()]], ["https://b/1"])
 
 
+class JsonFeed(unittest.TestCase):
+    def test_json_deals_and_bad_source(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = pathlib.Path(d, "x.json")
+            f.write_text(json.dumps({"items": [{"title": "T", "url": "https://a/1", "verified": iso_in()[:10], "valueLabel": "$5", "code": None}]}))
+            bad = pathlib.Path(d, "missing.xml").as_uri()
+            p = subprocess.run([sys.executable, str(SCRIPTS / "feeds.py"), f.as_uri(), bad], capture_output=True, text=True)
+            res = json.loads(p.stdout)
+            self.assertEqual([(o["title"], o["summary"]) for o in res[f.as_uri()]], [("T", "$5")])
+            self.assertIn("error", res[bad])
+
+
 class Spaces(unittest.TestCase):
     ROOT = SCRIPTS.parents[2]
 

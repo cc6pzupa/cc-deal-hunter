@@ -18,7 +18,7 @@
 - 最上面三块：几条等我处理（点了直接看清单）、可领价值 $、已领到 $。下面一行小字：进行中、今日新增、48 小时内截止、待核实、上次更新时间。
 - 分栏带数量：待你处理（有内容时默认打开）、今日新发现、高价值、AI、Crypto、银行与卡、VPS 与云、软件、即将截止、已领、已结束、风险、全部。再加一个搜索框。
 - 样子：浅灰底 #f3f5f8、白卡片、深墨色 #1b2333 的字和按钮，黄色 #ffd23f 只用在要我动手的地方，不要大块绿色。最上面是一块浅天蓝 #d5e9f8 的天空，写可领价值和已领到，底边一条浅草坡；每领到一条，草地上多一只小羊，最多 7 只。
-- 类别做成一排彩色卡，带图标、条数和金额，点了就筛选：用浅色底配同色系深字，不要深色底：AI 浅紫 #d3ccff 配 #3a2c9e、Crypto 浅橙 #ffd0a8 配 #7a3200、银行浅蓝 #b9defa 配 #0a4672、VPS 浅青 #b0e6dc 配 #07504a、软件浅粉 #ffc8e3 配 #7c1650。
+- 类别做成一排彩色卡，带图标、条数和金额，点了就筛选：用浅色底配同色系深字，不要深色底：AI 浅紫 #d3ccff 配 #3a2c9e、Crypto 浅橙 #ffd0a8 配 #7a3200、银行浅蓝 #b9defa 配 #0a4672、VPS 浅青 #b0e6dc 配 #07504a、软件浅黄绿 #dbeaa9 配 #435207；风险用浅灰 #e6e9ef 配红字 #b3202c。不要用粉色。
 - 每条羊毛是一张优惠券：左边票根用上面的类别浅色和深字，写类别、大号价值和成本类型，两端有半圆缺口；右边是名称、内容、标签；右上角倒计时，48 小时内用醒目颜色；领到的盖一个「已领」章。最值得、不用我动手的那张放大排第一，标「先领这张」。条件、步骤、来源、核对时间收起来，点开才显示。
 - 排序：快截止和试用快扣费的在前，然后按价值；已领、没领成的在后。
 - 待你处理按原因分组，写清停在哪一步，按钮直接打开要继续的页面。
@@ -77,7 +77,7 @@ If a feature has a different name on your side, use the one that does the same j
 - Three blocks on top: how many wait for me (tap to see the list), value still up for grabs $, value claimed $. One small line below: active, new today, ending within 48h, unverified, last updated.
 - Tabs with counts: Waiting for you (opens first when not empty), New today, Top value, AI, Crypto, Banks & cards, VPS & cloud, Software, Ending soon, Claimed, Archive, Risk, All. Plus a search box.
 - Look: light grey page #f3f5f8, white cards, dark ink #1b2333 text and buttons; yellow #ffd23f only where I need to act; no large green areas. The top block is a pale blue sky #d5e9f8 with a thin grassy slope, showing value up for grabs and value claimed; each claimed deal adds a small sheep, up to 7.
-- Categories are a row of coloured tiles with icon, count and value; tapping one filters: Light fills with dark text of the same hue, never dark fills: AI #d3ccff with #3a2c9e, Crypto #ffd0a8 with #7a3200, banks #b9defa with #0a4672, VPS #b0e6dc with #07504a, software #ffc8e3 with #7c1650.
+- Categories are a row of coloured tiles with icon, count and value; tapping one filters: Light fills with dark text of the same hue, never dark fills: AI #d3ccff with #3a2c9e, Crypto #ffd0a8 with #7a3200, banks #b9defa with #0a4672, VPS #b0e6dc with #07504a, software #dbeaa9 with #435207; risk #e6e9ef with red text #b3202c. No pink.
 - Each deal is a coupon: a stub on the left in its category's light fill and dark text (category, big value, cost type) and half-round notches; name, offer and tags on the right; countdown top right, in a strong colour under 48h; claimed ones get a "CLAIMED" stamp. The best deal that needs nothing from me is enlarged first, marked "Claim this first". Conditions, steps, sources and check time stay folded until tapped.
 - Order: ending soon and trials about to bill first, then by value; claimed and not-claimed last.
 - Waiting items are grouped by reason, say where it stopped, and their button opens the page to resume.

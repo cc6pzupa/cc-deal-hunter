@@ -139,13 +139,14 @@ class Feeds(unittest.TestCase):
 
 
 class SpaceDoc(unittest.TestCase):
-    def test_instructions_fit_project_limit(self):
-        """Perplexity caps project instructions at 8,000 characters."""
+    def test_blocks_are_complete_and_short(self):
+        """Both language blocks exist, stay paste-able, and name every platform and button."""
         text = (SCRIPTS.parents[2] / "SPACE.md").read_text(encoding="utf-8")
-        for lang in ("zh", "en"):
+        for lang, buttons in (("zh", ("我已领", "不要了", "继续领")), ("en", ("I claimed it", "Not interested", "Try again"))):
             block = text.split(f"<!-- block:{lang} -->")[1].split("<!-- /block -->")[0]
-            self.assertGreater(len(block), 500)
             self.assertLess(len(block), 8000, lang)
+            for word in ("Muse", "ChatGPT", "Claude", "Manus", *buttons):
+                self.assertIn(word, block)
 
 
 if __name__ == "__main__":
